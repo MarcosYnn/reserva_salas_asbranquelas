@@ -397,16 +397,17 @@ def renderizar_cabecalho_pagina(titulo, subtitulo="Sistema Acadêmico"):
     )
 
 
-def renderizar_banner_dashboard(rotulo, nome, descricao):
+def renderizar_banner_dashboard(rotulo, nome, descricao, titulo=None):
     rotulo_seguro = escape(str(rotulo))
     nome_seguro = escape(str(nome))
     descricao_segura = escape(str(descricao))
+    titulo_seguro = escape(str(titulo)) if titulo is not None else f"Olá, {nome_seguro}!"
     st.markdown(
         '<section class="dashboard-hero">'
         f'<div class="dashboard-hero-label">{rotulo_seguro}</div>'
         f'<div class="dashboard-hero-title" '
         f'style="color: #ffffff !important; -webkit-text-fill-color: #ffffff;">'
-        f'Olá, {nome_seguro}!</div>'
+        f'{titulo_seguro}</div>'
         f'<p>{descricao_segura}</p>'
         '</section>',
         unsafe_allow_html=True,
