@@ -2,6 +2,7 @@ from datetime import datetime
 
 from models import reserva_firebase_model as reserva_model
 from models import sala_firebase_model as sala_model
+from models import usuario_firebase_model as usuario_model
 from utils.estado import (
     TIPO_ADMIN,
     TIPO_LOCATARIO,
@@ -219,6 +220,24 @@ def criar_pedido_reserva(
     )
 
 
+def _com_solicitantes_atuais(reservas):
+    """Atualiza a apresentação por UID sem reescrever o histórico gravado."""
+    usuarios_por_uid = {}
+    resultado = []
+    for reserva in reservas:
+        dados = dict(reserva)
+        uid = reserva.get("solicitante_uid")
+        if uid:
+            if uid not in usuarios_por_uid:
+                usuarios_por_uid[uid] = usuario_model.buscar_usuario(uid)
+            usuario = usuarios_por_uid[uid]
+            if usuario:
+                dados["solicitante_nome"] = usuario.get("nome") or dados.get("solicitante_nome", "—")
+                dados["solicitante_cargo"] = usuario.get("cargo") or ""
+        resultado.append(dados)
+    return resultado
+
+
 def listar_reservas_usuario(usuario_atual):
     _exigir_perfil(
         usuario_atual,
@@ -228,15 +247,15 @@ def listar_reservas_usuario(usuario_atual):
     reservas = reserva_model.listar_reservas()
 
     if usuario_atual["tipo"] == TIPO_ADMIN:
-        return reservas
+        return _com_solicitantes_atuais(reservas)
 
     if usuario_atual["tipo"] == TIPO_LOCATARIO:
         uid = _uid(usuario_atual)
-        return [
+        return _com_solicitantes_atuais([
             reserva
             for reserva in reservas
             if reserva.get("solicitante_uid") == uid
-        ]
+        ])
 
     # Os pedidos acompanham a sala se ela mudar de proprietário.
     login_proprietario = _login(usuario_atual)
@@ -259,7 +278,7 @@ def listar_reservas_usuario(usuario_atual):
         if proprietario_da_sala == login_proprietario:
             reservas_do_proprietario.append(reserva)
 
-    return reservas_do_proprietario
+    return _com_solicitantes_atuais(reservas_do_proprietario)
 
 
 def listar_reservas_ativas_para_busca(usuario_atual):
