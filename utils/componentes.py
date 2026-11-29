@@ -17,8 +17,9 @@ def injetar_css():
             color: #15182f !important;
         }
     
-        .block-container {
-            padding-top: 2rem;
+        .block-container,
+        [data-testid="stMainBlockContainer"] {
+            padding-top: 4.5rem !important;
             padding-bottom: 2rem;
         }
 
@@ -170,27 +171,30 @@ def injetar_css():
         }
 
         .app-page-header {
-            margin: -1.5rem -1rem 1.5rem;
+            margin: 0 -1rem 1.5rem;
             padding: 1rem 1.5rem 0.9rem;
             background: #ffffff;
             border-bottom: 1px solid #dce4ef;
         }
 
         .app-page-header h2 {
-            margin: 0;
+            margin: 0 !important;
+            padding: 0 !important;
             color: #101b31;
-            font-size: 1.25rem;
-            font-weight: 700;
+            font-size: 20px !important;
+            font-weight: 700 !important;
+            line-height: 1.4 !important;
         }
 
         .app-page-header p {
-            margin: 0.2rem 0 0;
+            margin: 0.35rem 0 0;
             color: #71819a;
-            font-size: 0.82rem;
+            font-size: 14px !important;
+            line-height: 1.5;
         }
 
         @media (max-width: 768px) {
-            .app-page-header { margin: -1rem -0.5rem 1rem; padding: 0.85rem 1rem; }
+            .app-page-header { margin: 0 -0.5rem 1rem; padding: 0.85rem 1rem; }
         }
 
         .titulo {

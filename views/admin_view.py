@@ -1,6 +1,7 @@
 from utils.relogio import hoje_local
 import streamlit as st
 from html import escape
+from utils.componentes import renderizar_cabecalho_pagina
 from datetime import date, datetime
 
 
@@ -25,7 +26,7 @@ def mostrar_admin():
     st.markdown("""
 <style>
 [data-testid="stAppViewContainer"] {background:#f6f8fc;}
-[data-testid="stMainBlockContainer"] {max-width:100% !important;padding:0 1.5rem 2rem !important;}
+[data-testid="stMainBlockContainer"] {max-width:100% !important;padding-left:1.5rem !important;padding-right:1.5rem !important;padding-bottom:2rem !important;}
 #MainMenu, footer {display:none !important;}
 [data-testid="stHeader"] {background:transparent !important;}
 section[data-testid="stSidebar"] {background:#0b1120 !important;width:256px !important;min-width:256px !important;}
@@ -37,8 +38,6 @@ section[data-testid="stSidebar"] button:hover {background:#1e3355 !important;col
 .sidebar-brand {color:#fff;padding:8px 4px 15px;border-bottom:1px solid #263146;margin-bottom:12px;}
 .sidebar-brand small {display:block;font-size:9px;font-weight:400;letter-spacing:.5px;color:#7893bb;margin-top:4px;}
 .sidebar-label {font-size:10px;color:#a5b8d6;letter-spacing:1px;margin:17px 4px 5px;}
-.page-header {background:#fff;border-bottom:1px solid #e1e8f3;padding:15px 24px;margin:0 -1.5rem 0;color:#101c36;font-size:15px;font-weight:750;}
-.page-header small {display:block;color:#7890ad;font-size:10px;font-weight:400;margin-top:4px;}
 .admin-wrap {max-width:980px;margin:0 auto;padding:0 8px;}
 .st-key-admin_hero_wrap {width:100% !important;max-width:none !important;margin:0 !important;padding:0 !important;}
 .admin-hero {position:relative;overflow:hidden;background:#203d72;border-radius:0 0 13px 13px;color:#fff !important;padding:34px 28px 75px;min-height:215px;}
@@ -112,7 +111,9 @@ div.admin-hero h2, div.admin-hero h2 *, div.admin-hero h2 span {color:#ffffff !i
             st.rerun()
 
     pagina = st.session_state.admin_pagina
-    st.markdown(f'<div class="page-header">{escape(pagina)}<small>Sistema de Reserva de Salas · Campus Central</small></div>', unsafe_allow_html=True)
+    renderizar_cabecalho_pagina(
+        pagina, "Sistema de Reserva de Salas · Campus Central",
+    )
     
     
     
