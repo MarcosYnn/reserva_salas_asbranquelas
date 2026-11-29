@@ -821,7 +821,7 @@ Consulte [docs/implementacao-revisao-final.md](docs/implementacao-revisao-final.
 
 O solicitante aparece nos detalhes com nome e cargo institucional, por exemplo, **João Sousa — Professor**. O cadastro administrativo oferece **Aluno** e **Professor**, além dos cargos administrativos existentes; o vínculo também pode ser atualizado em **Usuários cadastrados**. Ambos usam o perfil **Locatário** para solicitar salas. O cargo não concede permissões.
 
-Cada nova reserva registra o cargo vigente no cadastro revalidado. Alterar o cargo de uma conta afeta os próximos pedidos, preservando o histórico dos anteriores. Reservas antigas sem o campo mostram **Vínculo não informado**. Consulte [o fluxo e a validação do vínculo](docs/vinculo-solicitante.md).
+Cada nova reserva registra o cargo vigente no cadastro revalidado. Na consulta, o sistema busca pelo UID o nome e o cargo atuais do solicitante, inclusive para reservas antigas. Alterar o cadastro passa a aparecer ao abrir ou atualizar a página de reservas. O histórico gravado permanece preservado; se a conta tiver sido excluída ou a reserva não possuir UID, a identificação registrada é mantida. Quando não há cargo disponível, aparece **Vínculo não informado**. Consulte [o fluxo e a validação do vínculo](docs/vinculo-solicitante.md).
 
 ## Finalidade da reserva
 

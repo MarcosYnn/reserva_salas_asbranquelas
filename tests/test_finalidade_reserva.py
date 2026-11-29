@@ -8,6 +8,7 @@ import pytest
 from controllers import reserva_controller as controller
 from controllers import sessao_controller
 from models import reserva_firebase_model as model
+from models import usuario_firebase_model
 from tests.firestore_fake import FirestoreFake
 
 
@@ -17,6 +18,7 @@ def ambiente(monkeypatch):
         "salas/s1": {"id": "s1", "nome": "Laboratório", "proprietario": "dono"},
     })
     monkeypatch.setattr(model, "obter_firestore", lambda: banco)
+    monkeypatch.setattr(usuario_firebase_model, "obter_firestore", lambda: banco)
     monkeypatch.setattr(model, "agora_local", lambda: datetime(2030, 5, 10, 12))
     monkeypatch.setattr(sessao_controller, "revalidar_usuario", lambda usuario: usuario)
     return banco
