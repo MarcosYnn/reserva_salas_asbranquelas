@@ -28,10 +28,11 @@ def mostrar_admin():
 [data-testid="stMainBlockContainer"] {max-width:100% !important;padding:0 1.5rem 2rem !important;}
 #MainMenu, footer {display:none !important;}
 [data-testid="stHeader"] {background:transparent !important;}
-section[data-testid="stSidebar"] {background:#0b1120 !important;width:190px !important;min-width:190px !important;}
+section[data-testid="stSidebar"] {background:#0b1120 !important;width:256px !important;min-width:256px !important;}
 section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {padding:0.8rem 0.55rem !important;}
 section[data-testid="stSidebar"] button[kind="secondary"] {background:transparent !important;color:#e2e9f6 !important;border:0 !important;text-align:left !important;justify-content:flex-start !important;font-size:12px !important;min-height:35px !important;}
 section[data-testid="stSidebar"] button[kind="primary"] {background:#2563eb !important;color:white !important;border:0 !important;justify-content:flex-start !important;font-size:12px !important;min-height:35px !important;}
+section[data-testid="stSidebar"] [data-testid="stButton"] button p {white-space:nowrap !important;word-break:normal !important;overflow-wrap:normal !important;}
 section[data-testid="stSidebar"] button:hover {background:#1e3355 !important;color:white !important;}
 .sidebar-brand {color:#fff;font-size:13px;font-weight:750;padding:8px 4px 15px;border-bottom:1px solid #263146;margin-bottom:12px;}
 .sidebar-brand small {display:block;font-size:9px;font-weight:400;letter-spacing:.5px;color:#7893bb;margin-top:4px;}
