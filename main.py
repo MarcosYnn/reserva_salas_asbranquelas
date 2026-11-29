@@ -89,11 +89,7 @@ def _renderizar_acoes_rapidas(acoes, chave_prefixo, painel=None):
                             key=f"{chave_prefixo}_{titulo}",
                             use_container_width=True,
                         ):
-                            if destino == "__nova_sala__":
-                                st.session_state.pagina_atual = "Dashboard"
-                                st.session_state.abrir_form_nova_sala = True
-                            else:
-                                st.session_state.pagina_atual = destino
+                            st.session_state.pagina_atual = destino
                             st.rerun()
 
     if painel:
@@ -496,7 +492,7 @@ def pagina_dashboard_proprietario(usuario):
         [
             ("▦", "Gerenciar salas", "Edite os dados das salas vinculadas à sua conta.", "Minhas Salas"),
             ("◷", "Consultar pedidos", "Acompanhe as solicitações recebidas para suas salas.", "Pedidos de Reserva"),
-            ("＋", "Cadastrar sala", "Adicione uma nova sala ao sistema.", "__nova_sala__"),
+            ("＋", "Cadastrar sala", "Adicione uma nova sala ao sistema.", "Criar Sala"),
             ("◉", "Meu perfil", "Consulte os dados da sua conta.", "Perfil"),
         ],
         "acoes_proprietario",
@@ -515,77 +511,88 @@ def pagina_dashboard_proprietario(usuario):
     )
     renderizar_reservas(usuario, mostrar_titulo=False)
 
-    st.markdown("---")
 
-    with st.expander(
-        "Cadastrar nova sala",
-        expanded=st.session_state.pop("abrir_form_nova_sala", False),
-    ):
-        with st.form("form_nova_sala", clear_on_submit=True):
-            col1, col2 = st.columns(2)
+def pagina_criar_sala(usuario):
+    exigir_tipo(usuario, [TIPO_PROPRIETARIO])
 
-            with col1:
-                nome = st.text_input("Nome da sala")
-                capacidade = st.number_input(
-                    "Capacidade",
-                    min_value=1,
-                    value=4,
-                )
+    st.markdown(
+        '<div class="page-intro">'
+        "Cadastre uma sala e informe a capacidade, a localização "
+        "e os recursos disponíveis. Ela será vinculada à sua conta."
+        "</div>",
+        unsafe_allow_html=True,
+    )
+    mensagem = st.session_state.pop("sala_criada_mensagem", None)
+    if mensagem:
+        st.success(mensagem)
 
-            with col2:
-                localizacao = st.text_input(
-                    "Localização (ex: 2º andar)"
-                )
+    with st.form("form_nova_sala", clear_on_submit=True):
+        col1, col2 = st.columns(2)
 
-            st.caption("Recursos disponíveis")
-            rc1, rc2, rc3 = st.columns(3)
-
-            with rc1:
-                projetor = st.checkbox("Projetor")
-                computador = st.checkbox("Computador")
-
-            with rc2:
-                internet = st.checkbox("Wi-Fi")
-                webcam = st.checkbox("Webcam")
-
-            with rc3:
-                quadro = st.checkbox("Quadro branco")
-                ar_condicionado = st.checkbox("Ar-condicionado")
-
-            salvar = st.form_submit_button(
-                "Salvar sala",
-                type="primary",
+        with col1:
+            nome = st.text_input("Nome da sala")
+            capacidade = st.number_input(
+                "Capacidade",
+                min_value=1,
+                value=4,
             )
 
-        if salvar:
-            if not nome.strip():
-                st.error("Informe o nome da sala.")
-            else:
-                recursos_marcados = [
-                    chave
-                    for chave, marcado in {
-                        "projetor": projetor,
-                        "computador": computador,
-                        "internet": internet,
-                        "webcam": webcam,
-                        "quadro": quadro,
-                        "ar_condicionado": ar_condicionado,
-                    }.items()
-                    if marcado
-                ]
+        with col2:
+            localizacao = st.text_input(
+                "Localização (ex: 2º andar)"
+            )
 
-                try:
-                    adicionar_sala(
-                        nome=nome.strip(),
-                        capacidade=capacidade,
-                        localizacao=localizacao.strip(),
-                        proprietario=usuario["login"],
-                        recursos_marcados=recursos_marcados,
-                    )
-                    st.success(f"Sala '{nome}' cadastrada com sucesso!")
-                    st.rerun()
-                except Exception as erro:
-                    st.error(f"Não foi possível cadastrar a sala: {erro}")
+        st.caption("Recursos disponíveis")
+        rc1, rc2, rc3 = st.columns(3)
+
+        with rc1:
+            projetor = st.checkbox("Projetor")
+            computador = st.checkbox("Computador")
+
+        with rc2:
+            internet = st.checkbox("Wi-Fi")
+            webcam = st.checkbox("Webcam")
+
+        with rc3:
+            quadro = st.checkbox("Quadro branco")
+            ar_condicionado = st.checkbox("Ar-condicionado")
+
+        salvar = st.form_submit_button(
+            "Salvar sala",
+            type="primary",
+        )
+
+    if salvar:
+        if not nome.strip():
+            st.error("Informe o nome da sala.")
+        else:
+            recursos_marcados = [
+                chave
+                for chave, marcado in {
+                    "projetor": projetor,
+                    "computador": computador,
+                    "internet": internet,
+                    "webcam": webcam,
+                    "quadro": quadro,
+                    "ar_condicionado": ar_condicionado,
+                }.items()
+                if marcado
+            ]
+
+            try:
+                adicionar_sala(
+                    nome=nome.strip(),
+                    capacidade=capacidade,
+                    localizacao=localizacao.strip(),
+                    proprietario=usuario["login"],
+                    recursos_marcados=recursos_marcados,
+                )
+                st.session_state.sala_criada_mensagem = (
+                    f"Sala '{nome.strip()}' cadastrada com sucesso!"
+                )
+                st.rerun()
+            except Exception as erro:
+                st.error(f"Não foi possível cadastrar a sala: {erro}")
 
 
 def pagina_minhas_salas(usuario):
@@ -614,7 +621,7 @@ def pagina_minhas_salas(usuario):
 
     if not minhas_salas:
         st.info("Você ainda não cadastrou nenhuma sala.")
-        st.caption("O cadastro de uma sala está disponível na página Início.")
+        st.caption("Cadastre seu primeiro espaço na aba Criar sala.")
         return
 
     colunas = st.columns(3)
@@ -819,13 +826,15 @@ PAGINAS_LOCATARIO = {
 PAGINAS_PROPRIETARIO = {
     "Mapa do Campus": pagina_mapa_campus,
     "Dashboard": pagina_dashboard_proprietario,
+    "Criar Sala": pagina_criar_sala,
     "Minhas Salas": pagina_minhas_salas,
     "Pedidos de Reserva": pagina_pedidos_proprietario,
     "Perfil": pagina_perfil_proprietario,
 }
 
 PAGINAS_ADMIN = {
-    **PAGINAS_PROPRIETARIO,
+    **{pagina: funcao for pagina, funcao in PAGINAS_PROPRIETARIO.items()
+       if pagina != "Criar Sala"},
     "Administração": pagina_admin,
 }
 
