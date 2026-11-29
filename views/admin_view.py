@@ -163,6 +163,7 @@ section[data-testid="stSidebar"] button:hover {background:#1e3355 !important;col
             "Painel administrativo",
             primeiro_nome,
             "Gerencie as salas, as reservas e os usuários do sistema.",
+            titulo="Bem-vindo ao Sistema de Reservas",
         )
 
     with st.container(key="hero_button"):
