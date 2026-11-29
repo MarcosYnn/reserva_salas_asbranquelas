@@ -85,17 +85,17 @@ rotulos = {
 }
 
 icones = {
-    "Dashboard": "⌂",
-    "Mapa do Campus": "⌖",
-    "Buscar Salas": "▦",
-    "Minhas Reservas": "▣",
-    "Calendário": "▦",
-    "Favoritos": "♡",
-    "Criar Sala": "＋",
-    "Minhas Salas": "▦",
-    "Pedidos de Reserva": "◷",
-    "Perfil": "◉",
-    "Administração": "⚙",
+    "Dashboard": ":material/home:",
+    "Mapa do Campus": ":material/map:",
+    "Buscar Salas": ":material/search:",
+    "Minhas Reservas": ":material/event_note:",
+    "Calendário": ":material/calendar_month:",
+    "Favoritos": ":material/favorite:",
+    "Criar Sala": ":material/add:",
+    "Minhas Salas": ":material/meeting_room:",
+    "Pedidos de Reserva": ":material/pending_actions:",
+    "Perfil": ":material/account_circle:",
+    "Administração": ":material/settings:",
 }
 
 if st.session_state.get("pagina_atual") not in paginas:
@@ -113,15 +113,13 @@ with st.sidebar:
     )
 
     for chave_pagina in paginas:
-        texto = (
-            f"{icones.get(chave_pagina, '•')}   "
-            f"{rotulos.get(chave_pagina, chave_pagina)}"
-        )
+        texto = rotulos.get(chave_pagina, chave_pagina)
         ativo = st.session_state.pagina_atual == chave_pagina
 
         if st.button(
             texto,
             key=f"nav_{chave_pagina}",
+            icon=icones.get(chave_pagina),
             type="primary" if ativo else "secondary",
             use_container_width=True,
         ):
@@ -141,7 +139,7 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
 
-    if st.button("↪   Sair", key="sair_app", use_container_width=True):
+    if st.button("Sair", icon=":material/logout:", key="sair_app", use_container_width=True):
         fazer_logout()
         st.rerun()
 

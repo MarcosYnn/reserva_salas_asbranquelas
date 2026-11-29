@@ -91,21 +91,21 @@ div.admin-hero h2, div.admin-hero h2 *, div.admin-hero h2 span {color:#ffffff !i
     with st.sidebar:
         st.markdown('<div class="sidebar-brand">▦ &nbsp; Reserva de Salas<small>SISTEMA ACADÊMICO</small></div>', unsafe_allow_html=True)
         itens = [
-            ("⌂", "Início"),
-            ("▦", "Salas"),
-            ("⌖", "Mapa"),
-            ("▣", "Reservas"),
-            ("♙", "Usuários cadastrados"),
-            ("⚙", "Administração"),
+            (":material/home:", "Início"),
+            (":material/meeting_room:", "Salas"),
+            (":material/map:", "Mapa"),
+            (":material/event_note:", "Reservas"),
+            (":material/group:", "Usuários cadastrados"),
+            (":material/settings:", "Administração"),
         ]
         if st.session_state.admin_pagina not in {pagina for _, pagina in itens}:
             st.session_state.admin_pagina = "Início"
         for icone, pagina in itens:
-            if st.button(f"{icone}  {pagina}", key=f"side_{pagina}", use_container_width=True,
+            if st.button(pagina, icon=icone, key=f"side_{pagina}", use_container_width=True,
                          type="primary" if st.session_state.admin_pagina == pagina else "secondary"):
                 navegar(pagina)
         st.markdown('<div class="sidebar-label">CONTA</div>', unsafe_allow_html=True)
-        if st.button("↪  Sair", key="admin_sair", use_container_width=True):
+        if st.button("Sair", icon=":material/logout:", key="admin_sair", use_container_width=True):
             from utils.estado import fazer_logout
             fazer_logout()
             st.rerun()
