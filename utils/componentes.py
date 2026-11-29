@@ -239,10 +239,12 @@ def injetar_css():
         }
 
         .dashboard-hero {
+            box-sizing: border-box;
+            min-height: 215px;
             position: relative;
             overflow: hidden;
             margin-bottom: 1.25rem;
-            padding: 1.65rem 1.8rem;
+            padding: 1.65rem 1.8rem 4rem;
             border-radius: 16px;
             background: linear-gradient(115deg, #1e3a70 0%, #244b8f 100%);
             color: #ffffff;

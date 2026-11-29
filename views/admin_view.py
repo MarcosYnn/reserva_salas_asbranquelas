@@ -1,7 +1,7 @@
 from utils.relogio import hoje_local
 import streamlit as st
 from html import escape
-from utils.componentes import renderizar_cabecalho_pagina
+from utils.componentes import renderizar_cabecalho_pagina, renderizar_banner_dashboard
 from datetime import date, datetime
 
 
@@ -40,14 +40,8 @@ section[data-testid="stSidebar"] button:hover {background:#1e3355 !important;col
 .sidebar-label {font-size:10px;color:#a5b8d6;letter-spacing:1px;margin:17px 4px 5px;}
 .admin-wrap {max-width:980px;margin:0 auto;padding:0 8px;}
 .st-key-admin_hero_wrap {width:100% !important;max-width:none !important;margin:0 !important;padding:0 !important;}
-.admin-hero {position:relative;overflow:hidden;background:#203d72;border-radius:0 0 13px 13px;color:#fff !important;padding:34px 28px 75px;min-height:215px;}
-.admin-hero:before {content:"";position:absolute;border:25px solid #ffffff0a;width:160px;height:160px;border-radius:50%;right:-30px;top:-75px;}
-.admin-hero:after {content:"";position:absolute;border:22px solid #ffffff0a;width:100px;height:100px;border-radius:50%;right:65px;bottom:-70px;}
-.admin-hero .eyebrow {font-size:11px;letter-spacing:1.3px;font-weight:700;color:#bdd7ff !important;}
-div.admin-hero h2, div.admin-hero h2 *, div.admin-hero h2 span {color:#ffffff !important;-webkit-text-fill-color:#ffffff !important;font-size:26px !important;font-weight:700 !important;line-height:1.3 !important;margin:15px 0 9px !important;}
-.admin-hero p {font-size:14px !important;color:#e5efff !important;margin:0;line-height:1.6;}
 /* Botão sobre o rodapé do mesmo banner, sem segunda faixa azul */
-.st-key-hero_button {background:transparent !important;padding:0 !important;margin-top:-60px !important;margin-left:28px !important;margin-bottom:36px !important;position:relative !important;z-index:2;}
+.st-key-hero_button {background:transparent !important;padding:0 !important;margin:0 0 1.25rem !important;}
 .st-key-hero_button [data-testid="stButton"] {width:128px !important;}
 .st-key-hero_button [data-testid="stButton"] button {box-sizing:border-box !important;width:128px !important;height:42px !important;min-height:42px !important;padding:0 16px !important;background:#fff !important;color:#16335f !important;border:0 !important;border-radius:8px !important;font-size:12px !important;font-weight:700 !important;}
 .st-key-hero_button button:hover {background:#e8f0ff !important;color:#16335f !important;}
@@ -71,7 +65,7 @@ div.admin-hero h2, div.admin-hero h2 *, div.admin-hero h2 span {color:#ffffff !i
 .bar-label {font-size:10px;color:#19345c;display:flex;justify-content:space-between;margin:8px 0 3px;}
 .bar-track {height:4px;border-radius:4px;background:#e8edf6;overflow:hidden;}
 .bar-track span {height:100%;display:block;background:#2864f0;}
-@media(max-width:900px) {.admin-wrap{padding:0}.admin-hero{padding:24px 18px 75px}.st-key-hero_button{margin-left:18px !important;}}
+@media(max-width:900px) {.admin-wrap{padding:0}}
 /* MELHORIA DA LEGIBILIDADE — dentro da tag style */
 .metric-card strong {font-size:28px !important;}
 .metric-card small {font-size:13px !important;}
@@ -160,20 +154,20 @@ div.admin-hero h2, div.admin-hero h2 *, div.admin-hero h2 span {color:#ffffff !i
 
             renderizar_cadastro_figma(usuario)
         return
-    # HTML em uma string única: evita mostrar as tags como texto na tela.
+    usuario = st.session_state.get("usuario") or {}
+    nome = str(usuario.get("nome") or "").strip()
+    primeiro_nome = nome.split()[0] if nome else "Administrador"
+
     with st.container(key="admin_hero_wrap"):
-        st.markdown(
-            '<div class="admin-hero">'
-            '<div class="eyebrow">PAINEL ADMINISTRATIVO</div>'
-            '<h2>Bem-vindo ao Sistema de Reservas</h2>'
-            '<p>Olá! Estamos prontos para ajudar você a começar.<br>'
-            'Acesse as principais funções do sistema pelo menu ao lado.</p>'
-            '</div>',
-            unsafe_allow_html=True,
+        renderizar_banner_dashboard(
+            "Painel administrativo",
+            primeiro_nome,
+            "Gerencie as salas, as reservas e os usuários do sistema.",
         )
-        with st.container(key="hero_button"):
-            if st.button("Vamos começar", key="admin_comecar"):
-                navegar("Administração")
+
+    with st.container(key="hero_button"):
+        if st.button("Vamos começar", key="admin_comecar"):
+            navegar("Administração")
 
     conteudo = st.container()
     with conteudo:
