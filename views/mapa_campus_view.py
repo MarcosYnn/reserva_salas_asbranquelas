@@ -268,25 +268,6 @@ def pagina_mapa_campus(usuario):
             margin-top: 4px;
             font-size: 10px;
         }
-        [data-testid="stImage"],
-        [data-testid="stImageContainer"] {
-            width: 100%;
-            max-width: 1050px;
-            margin-left: auto;
-            margin-right: auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-        [data-testid="stImage"] img,
-        [data-testid="stImageContainer"] img {
-            max-width: 100%;
-            width: auto;
-            height: auto;
-            margin-left: auto;
-            margin-right: auto;
-        }
         [data-testid="stImageCaption"],
         [data-testid="stImageContainer"] [data-testid="stCaptionContainer"],
         .st-key-mapa_rodape [data-testid="stCaptionContainer"] {
@@ -472,7 +453,10 @@ def pagina_mapa_campus(usuario):
                     imagem
                 )
 
-            _, coluna_mapa, _ = st.columns([1, 4, 1])
+            coluna_mapa = st.container(
+                key="mapa_area_imagem",
+                horizontal_alignment="center",
+            )
             dados_rota = st.session_state.rota_campus
 
             if dados_rota:
@@ -524,7 +508,7 @@ def pagina_mapa_campus(usuario):
                         st.session_state.posicao_campus,
                     ),
                     caption="Mapa do Campus",
-                    use_container_width=True,
+                    width=1050,
                 )
 
                 if iniciar:
@@ -559,7 +543,7 @@ def pagina_mapa_campus(usuario):
                             espaco_mapa.image(
                                 mapa_atual,
                                 caption="Mapa do Campus",
-                                use_container_width=True,
+                                width=1050,
                             )
 
                             percentual = int(
@@ -594,7 +578,7 @@ def pagina_mapa_campus(usuario):
                     st.image(
                         imagem,
                         caption="Mapa do Campus",
-                        use_container_width=True,
+                        width=1050,
                     )
 
         except (OSError, ValueError) as erro:
