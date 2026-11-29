@@ -103,7 +103,7 @@ if st.session_state.get("pagina_atual") not in paginas:
 
 with st.sidebar:
     st.markdown(
-        '<div class="app-brand">▦ &nbsp; Reserva de Salas'
+        '<div class="app-brand">Reserva de Salas'
         '<small>Sistema Acadêmico</small></div>',
         unsafe_allow_html=True,
     )

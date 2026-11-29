@@ -126,11 +126,13 @@ def injetar_css():
             color: #ffffff;
         }
 
-        .app-brand {
+        .app-brand,
+        .sidebar-brand,
+        .brand-title {
             color: #ffffff;
-            font-size: 1.05rem;
-            font-weight: 700;
-            line-height: 1.25;
+            font-size: 16px !important;
+            font-weight: 700 !important;
+            line-height: 1.25 !important;
         }
 
         .app-brand small {
