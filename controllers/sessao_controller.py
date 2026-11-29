@@ -12,7 +12,7 @@ PERFIS_VALIDOS = {"Locatário", "Proprietário", "Administrador"}
 def revalidar_usuario(usuario):
     """Reconsulta Auth e perfil; nunca autoriza pelo perfil antigo da sessão."""
     if not usuario or not usuario.get("id"):
-        raise PermissionError("Faça login para continuar.")
+        raise PermissionError("Entre para continuar.")
 
     uid = usuario["id"]
     try:
@@ -20,7 +20,7 @@ def revalidar_usuario(usuario):
         conta = auth.get_user(uid, app=obter_app_firebase())
     except auth.UserNotFoundError:
         limpar_dados_usuario()
-        raise PermissionError("Sua conta não está mais disponível. Faça login novamente.")
+        raise PermissionError("Sua conta não está mais disponível. Entre novamente.")
     except Exception as erro:
         # Falhar na consulta não deve liberar ações com permissões em cache.
         raise PermissionError("Não foi possível verificar seu acesso. Tente novamente.") from erro
@@ -36,7 +36,7 @@ def revalidar_usuario(usuario):
         != (conta.email or "").strip().lower()
     ):
         limpar_dados_usuario()
-        raise PermissionError("Seu acesso foi alterado ou bloqueado. Faça login novamente.")
+        raise PermissionError("Seu acesso foi alterado ou bloqueado. Entre novamente.")
 
     login = perfil.get("usuario") or ""
     novo_tipo = perfil["perfil"]

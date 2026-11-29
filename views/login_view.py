@@ -1,4 +1,4 @@
-﻿import base64
+import base64
 import os
 
 import streamlit as st
@@ -78,8 +78,17 @@ def aplicar_fundo_login():
 
         .stApp [data-testid="stFormSubmitButton"] button {{
             color: #ffffff !important;
-            background-color: #ef4444 !important;
+            background-color: #2563eb !important;
             border: none !important;
+        }}
+
+        .stApp [data-testid="stFormSubmitButton"] button:hover {{
+            background-color: #1d4ed8 !important;
+        }}
+
+        .stApp [data-testid="stFormSubmitButton"] button:focus-visible {{
+            outline: 3px solid #93c5fd !important;
+            outline-offset: 3px;
         }}
 
         .stApp [data-testid="stFormSubmitButton"] button * {{
@@ -160,7 +169,7 @@ def pagina_login():
         cat1, cat2, cat3, cat4 = st.columns(4)
 
         with cat1:
-            renderizar_categoria("💻", "Salas de Aula")
+            renderizar_categoria("💻", "Salas de aula")
 
         with cat2:
             renderizar_categoria("🧪", "Laboratórios")
@@ -182,7 +191,7 @@ def pagina_login():
 
     with col_direita:
         st.markdown(
-            '<div class="access-label">🔒 Acesso Restrito</div>',
+            '<div class="access-label">🔒 Acesso restrito</div>',
             unsafe_allow_html=True,
         )
 
@@ -193,7 +202,7 @@ def pagina_login():
 
         st.markdown(
             '<p class="login-description">'
-            "Faça login para continuar com a reserva de salas."
+            "Entre para continuar com a reserva de salas."
             "</p>",
             unsafe_allow_html=True,
         )

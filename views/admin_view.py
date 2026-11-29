@@ -124,7 +124,7 @@ div.admin-hero h2, div.admin-hero h2 *, div.admin-hero h2 span {color:#ffffff !i
         if usuario:
             pagina_minhas_salas(usuario)
         else:
-            st.error("Usuário não encontrado. Faça login novamente.")
+            st.error("Usuário não encontrado. Entre novamente.")
 
         return
     if pagina == "Reservas":
@@ -134,7 +134,7 @@ div.admin-hero h2, div.admin-hero h2 *, div.admin-hero h2 span {color:#ffffff !i
         if usuario:
             renderizar_reservas(usuario, mostrar_titulo=False)
         else:
-            st.error("Usuário não encontrado. Faça login novamente.")
+            st.error("Usuário não encontrado. Entre novamente.")
         return
     if pagina == "Mapa":
         from views.mapa_campus_view import pagina_mapa_campus
@@ -143,12 +143,12 @@ div.admin-hero h2, div.admin-hero h2 *, div.admin-hero h2 span {color:#ffffff !i
         if usuario:
             pagina_mapa_campus(usuario)
         else:
-            st.error("Usuário não encontrado. Faça login novamente.")
+            st.error("Usuário não encontrado. Entre novamente.")
         return
     if pagina in {"Usuários cadastrados", "Administração"}:
         usuario = st.session_state.get("usuario")
         if not usuario:
-            st.error("Faça login novamente.")
+            st.error("Entre novamente.")
         elif pagina == "Usuários cadastrados":
             from views.admin_usuarios_firebase import renderizar_admin_usuarios
 

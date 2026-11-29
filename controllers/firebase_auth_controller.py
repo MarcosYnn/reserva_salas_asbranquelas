@@ -150,4 +150,4 @@ def autenticar_usuario_firebase(usuario, senha):
         "eh_admin": tipo == TIPO_ADMIN,
     }
 
-    return True, "Login efetuado com sucesso."
+    return True, "Acesso realizado com sucesso."

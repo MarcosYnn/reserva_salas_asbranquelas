@@ -290,7 +290,7 @@ def pagina_mapa_campus(usuario):
     st.title("Mapa do Campus")
 
     st.write(
-        "Encontre salas e outros espacos dentro do campus."
+        "Encontre salas e outros espaços dentro do campus."
     )
 
     st.divider()
@@ -302,6 +302,8 @@ def pagina_mapa_campus(usuario):
             "Ponto de partida",
             options=[""] + LOCAIS_CAMPUS,
             key="mapa_origem",
+            placeholder="Selecione o ponto de partida",
+            format_func=lambda valor: valor or "Selecione o ponto de partida",
         )
 
     with col_destino:
@@ -309,16 +311,18 @@ def pagina_mapa_campus(usuario):
             "Destino",
             options=[""] + LOCAIS_CAMPUS,
             key="mapa_destino",
+            placeholder="Selecione o destino",
+            format_func=lambda valor: valor or "Selecione o destino",
         )
 
     st.info(
-        "A navegacao utiliza movimentacao simulada. "
-        "O GPS real sera integrado futuramente."
+        "A navegação utiliza movimentação simulada. "
+        "O GPS real será integrado futuramente."
     )
 
     st.divider()
 
-    st.subheader("Visualizacao do campus")
+    st.subheader("Visualização do campus")
 
     eh_admin = (
         isinstance(usuario, dict)
@@ -327,7 +331,7 @@ def pagina_mapa_campus(usuario):
 
     if eh_admin:
         modo_debug = st.checkbox(
-            "Mostrar corredores e pontos (Modo Desenvolvedor)",
+            "Mostrar corredores e pontos (modo de desenvolvimento)",
             value=False,
             key="mapa_modo_debug",
         )
@@ -337,9 +341,9 @@ def pagina_mapa_campus(usuario):
     if modo_debug:
 
         st.info(
-            "Modo Desenvolvedor ativado. "
-            "Linhas verdes representam conexoes, "
-            "pontos amarelos representam os nos do grafo."
+            "Modo de desenvolvimento ativado. "
+            "As linhas verdes representam as conexões, "
+            "e os pontos amarelos representam os pontos de referência do mapa."
         )
 
     caminho_mapa = os.path.join(
@@ -402,7 +406,7 @@ def pagina_mapa_campus(usuario):
         elif origem == destino:
 
             st.warning(
-                "Voce ja esta no destino selecionado."
+                "Você já está no destino selecionado."
             )
 
         else:
@@ -430,7 +434,7 @@ def pagina_mapa_campus(usuario):
                 else:
 
                     st.error(
-                        "Nao foi possivel calcular a rota."
+                        "Não foi possível calcular a rota."
                     )
 
             except (ValueError, KeyError) as erro:
@@ -478,14 +482,14 @@ def pagina_mapa_campus(usuario):
                 with col1:
 
                     iniciar = st.button(
-                        "Simular navegacao",
+                        "Simular navegação",
                         use_container_width=True,
                     )
 
                 with col2:
 
                     reiniciar = st.button(
-                        "Reiniciar navegacao",
+                        "Reiniciar navegação",
                         use_container_width=True,
                     )
 
@@ -522,7 +526,7 @@ def pagina_mapa_campus(usuario):
                     if posicoes:
 
                         espaco_status.info(
-                            "Navegacao simulada em andamento..."
+                            "Navegação simulada em andamento..."
                         )
 
                         total = max(
@@ -562,14 +566,14 @@ def pagina_mapa_campus(usuario):
                         progresso.progress(100)
 
                         espaco_status.success(
-                            f"Simulacao concluida! "
+                            f"Simulação concluída! "
                             f"Destino: {dados_rota['destino']}"
                         )
 
                 elif st.session_state.chegada_campus:
 
                     espaco_status.success(
-                        f"Simulacao concluida! "
+                        f"Simulação concluída! "
                         f"Destino: {dados_rota['destino']}"
                     )
 
@@ -585,7 +589,7 @@ def pagina_mapa_campus(usuario):
         except (OSError, ValueError) as erro:
 
             st.error(
-                "Nao foi possivel abrir ou desenhar o mapa."
+                "Não foi possível abrir ou desenhar o mapa."
             )
 
             st.caption(str(erro))
@@ -593,12 +597,12 @@ def pagina_mapa_campus(usuario):
     else:
 
         st.warning(
-            "Imagem nao encontrada ou vazia. "
+            "Imagem não encontrada ou vazia. "
             "Verifique views/assets/mapa_campus.png."
         )
 
     st.caption(
-        "Navegacao ilustrativa e simulada. "
+        "Navegação ilustrativa e simulada. "
         "Os trajetos ainda precisam ser conferidos "
         "com os caminhos reais do campus."
     )
