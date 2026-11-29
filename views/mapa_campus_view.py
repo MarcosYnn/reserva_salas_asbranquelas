@@ -268,19 +268,30 @@ def pagina_mapa_campus(usuario):
             margin-top: 4px;
             font-size: 10px;
         }
-        [data-testid="stImage"] {
+        [data-testid="stImage"],
+        [data-testid="stImageContainer"] {
+            width: 100%;
             max-width: 1050px;
             margin-left: auto;
             margin-right: auto;
             display: flex;
+            flex-direction: column;
+            align-items: center;
             justify-content: center;
         }
-        [data-testid="stImage"] img {
+        [data-testid="stImage"] img,
+        [data-testid="stImageContainer"] img {
             max-width: 100%;
             width: auto;
             height: auto;
             margin-left: auto;
             margin-right: auto;
+        }
+        [data-testid="stImageCaption"],
+        [data-testid="stImageContainer"] [data-testid="stCaptionContainer"],
+        .st-key-mapa_rodape [data-testid="stCaptionContainer"] {
+            width: 100%;
+            text-align: center;
         }
         </style>
         """,
@@ -601,9 +612,10 @@ def pagina_mapa_campus(usuario):
             "Verifique views/assets/mapa_campus.png."
         )
 
-    st.caption(
-        "Navegação ilustrativa e simulada. "
-        "Os trajetos ainda precisam ser conferidos "
-        "com os caminhos reais do campus."
-    )
+    with st.container(key="mapa_rodape"):
+        st.caption(
+            "Navegação ilustrativa e simulada. "
+            "Os trajetos ainda precisam ser conferidos "
+            "com os caminhos reais do campus."
+        )
 
