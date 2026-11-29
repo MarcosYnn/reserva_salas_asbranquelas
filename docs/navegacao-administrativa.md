@@ -8,7 +8,6 @@ A opção Administração apresentava duas telas conforme o caminho utilizado. O
 | --- | --- |
 | Administração, no menu | Formulário completo de cadastro |
 | Cadastrar usuário, no Início | Mesmo formulário completo |
-| Vamos começar, no Início | Mesmo formulário completo |
 | Usuários cadastrados, acima de Administração no menu | Lista de contas com edição e exclusão mediante confirmação |
 | Consultar usuários, no Início | Mesma lista de contas |
 
@@ -22,7 +21,7 @@ Nove testes de interface com Streamlit AppTest cobrem:
 
 - Ordem de Usuários cadastrados acima de Administração no menu.
 - Lista acessível pelo menu e pelo atalho sem o cadastro simplificado.
-- Cadastro completo acessível por Administração, Cadastrar usuário e Vamos começar.
+- Cadastro completo acessível por Administração e Cadastrar usuário.
 - Sessão antiga e alternância posterior entre consulta e cadastro.
 - Lista vazia sem reaparecimento do formulário removido.
 - Edição de conta e confirmação obrigatória antes de habilitar exclusão.
