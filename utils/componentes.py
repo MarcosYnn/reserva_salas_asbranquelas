@@ -91,6 +91,8 @@ def injetar_css():
             text-align: left;
             justify-content: flex-start;
             padding: 0.55rem 0.75rem;
+            gap: 0.625rem;
+            align-items: center;
             font-weight: 500;
         }
 
@@ -101,7 +103,16 @@ def injetar_css():
 
         section[data-testid="stSidebar"] [data-testid="stButton"] button p {
             width: 100%;
+            margin: 0;
             text-align: left !important;
+        }
+
+        section[data-testid="stSidebar"] [data-testid="stButton"] [data-testid="stIconMaterial"] {
+            width: 1.25rem;
+            min-width: 1.25rem;
+            flex: 0 0 1.25rem;
+            font-size: 1.25rem;
+            text-align: center;
         }
 
         section[data-testid="stSidebar"] [data-testid="stButton"] button:hover {
