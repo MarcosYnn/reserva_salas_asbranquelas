@@ -41,10 +41,6 @@ section[data-testid="stSidebar"] button:hover {background:#1e3355 !important;col
 .admin-wrap {max-width:980px;margin:0 auto;padding:0 8px;}
 .st-key-admin_hero_wrap {width:100% !important;max-width:none !important;margin:0 !important;padding:0 !important;}
 /* Botão sobre o rodapé do mesmo banner, sem segunda faixa azul */
-.st-key-hero_button {background:transparent !important;padding:0 !important;margin:0 0 1.25rem !important;}
-.st-key-hero_button [data-testid="stButton"] {width:128px !important;}
-.st-key-hero_button [data-testid="stButton"] button {box-sizing:border-box !important;width:128px !important;height:42px !important;min-height:42px !important;padding:0 16px !important;background:#fff !important;color:#16335f !important;border:0 !important;border-radius:8px !important;font-size:12px !important;font-weight:700 !important;}
-.st-key-hero_button button:hover {background:#e8f0ff !important;color:#16335f !important;}
 .metric-card {background:white;border:1px solid #dce5f1;border-radius:11px;padding:13px;min-height:103px;}
 .metric-icon {font-size:17px;color:#3275f6;display:block;margin-bottom:6px;}
 .metric-card strong {display:block;color:#111c36;font-size:22px;line-height:1.1;}
@@ -165,10 +161,6 @@ section[data-testid="stSidebar"] button:hover {background:#1e3355 !important;col
             "Gerencie as salas, as reservas e os usuários do sistema.",
             titulo="Bem-vindo ao Sistema de Reservas",
         )
-
-    with st.container(key="hero_button"):
-        if st.button("Vamos começar", key="admin_comecar"):
-            navegar("Administração")
 
     conteudo = st.container()
     with conteudo:

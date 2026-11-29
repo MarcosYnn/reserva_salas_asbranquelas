@@ -556,7 +556,7 @@ O painel administrativo reutiliza a página de salas, mostrando todas as salas a
 - A marca **Reserva de Salas** usa 16 px e peso 700 nos três perfis e na tela de entrada, sem o ícone ao lado do nome.
 - Os menus usam ícones nativos separados dos rótulos, com espaço uniforme até o texto. A barra administrativa tem 256 px para acomodar Administração.
 - Os cabeçalhos usam o mesmo componente: título de 20 px e subtítulo de 14 px. O conteúdo tem espaço superior de 4,5 rem para ficar abaixo da barra Fork/GitHub, que permanece preservada.
-- Os banners de início compartilham cor, tipografia e altura mínima de 215 px. Proprietário e locatário recebem **Olá, [primeiro nome]!**. O administrador vê **Bem-vindo ao Sistema de Reservas**, seguido de **Gerencie as salas, as reservas e os usuários do sistema**; o atalho Vamos começar continua disponível.
+- Os banners de início compartilham cor, tipografia e altura mínima de 215 px. Proprietário e locatário recebem **Olá, [primeiro nome]!**. O administrador vê **Bem-vindo ao Sistema de Reservas**, seguido de **Gerencie as salas, as reservas e os usuários do sistema**.
 - Origem, destino e recursos têm orientações em português. As datas usam dia/mês/ano, e os textos do mapa têm acentuação revisada.
 - O botão Entrar usa azul (`#2563EB`), com estados de foco e passagem do ponteiro. O mapa e a frase inferior usam alinhamento central; a renderização visual ainda deve ser conferida em diferentes telas.
 

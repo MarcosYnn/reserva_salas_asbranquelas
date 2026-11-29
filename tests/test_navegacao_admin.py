@@ -70,7 +70,7 @@ def test_lista_abre_pelo_menu_e_pelo_atalho_sem_cadastro_simples(monkeypatch, ch
     assert app.expander[0].label == "Conta de Teste — teste@example.com"
 
 
-@pytest.mark.parametrize("chave", ["side_Administração", "acao_Cadastrar usuário", "admin_comecar"])
+@pytest.mark.parametrize("chave", ["side_Administração", "acao_Cadastrar usuário"])
 def test_cadastro_completo_continua_acessivel(monkeypatch, chave):
     app, _ = preparar(monkeypatch)
     clicar(app, chave)
