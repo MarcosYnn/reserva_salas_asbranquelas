@@ -253,21 +253,6 @@ def pagina_mapa_campus(usuario):
     st.markdown(
         """
         <style>
-        .app-page-header {
-            background: #ffffff;
-            border-bottom: 1px solid #e1e8f3;
-            padding: 15px 24px;
-            margin: 0 -1.5rem 0;
-            color: #101c36;
-        }
-        .app-page-header h2 {
-            font-size: 15px;
-            font-weight: 750;
-        }
-        .app-page-header p {
-            margin-top: 4px;
-            font-size: 10px;
-        }
         [data-testid="stImageCaption"],
         [data-testid="stImageContainer"] [data-testid="stCaptionContainer"],
         .st-key-mapa_rodape [data-testid="stCaptionContainer"] {
