@@ -47,6 +47,7 @@ def revalidar_usuario(usuario):
         login=login,
         usuario=login,
         nome=perfil.get("nome") or login,
+        cargo=perfil.get("cargo") or "",
         email=perfil.get("email"),
         tipo=novo_tipo,
         eh_admin=novo_tipo == "Administrador",

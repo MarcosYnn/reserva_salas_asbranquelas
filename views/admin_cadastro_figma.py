@@ -2,6 +2,7 @@ import re
 import streamlit as st
 from controllers.usuario_firebase_controller import criar_usuario_admin
 from utils.estado import TIPO_ADMIN, TIPO_LOCATARIO, TIPO_PROPRIETARIO
+from utils.vinculo import CARGOS
 
 
 def renderizar_cadastro_figma(usuario):
@@ -36,12 +37,12 @@ def renderizar_cadastro_figma(usuario):
             with b:
                 telefone = st.text_input("Telefone *", placeholder="(69) 99999-0000")
             st.divider()
-            st.markdown("#### 🔵 02  Vinculação Profissional")
+            st.markdown("#### 🔵 02  Vinculação Institucional")
             a, b, c = st.columns(3)
             with a:
                 departamento = st.selectbox("Departamento / Setor *", ["Coordenação de Curso", "Secretaria", "Direção", "Tecnologia", "Outro"])
             with b:
-                cargo = st.selectbox("Função / Cargo *", ["Assistente Administrativo", "Coordenador", "Professor", "Técnico", "Outro"])
+                cargo = st.selectbox("Função / Cargo *", CARGOS, index=None, placeholder="Selecione o vínculo")
             with c:
                 unidade = st.selectbox("Unidade / Local de trabalho *", ["Unidade Centro", "Campus Central", "Outra unidade"])
             st.divider()
@@ -61,10 +62,10 @@ def renderizar_cadastro_figma(usuario):
                 relatorios = st.checkbox("Relatórios")
                 configuracoes = st.checkbox("Configurações")
             perfil = st.selectbox("Perfil de acesso no sistema *", [TIPO_LOCATARIO, TIPO_PROPRIETARIO, TIPO_ADMIN], help="Este perfil determina as permissões efetivas do sistema.")
-            st.caption("As opções acadêmicas acima são visuais nesta etapa; o perfil selecionado é o que controla o acesso real.")
+            st.caption("O cargo identifica o vínculo institucional nas reservas. O perfil de acesso determina as permissões; Aluno e Professor usam Locatário para solicitar salas. As caixas de permissões acima são visuais nesta etapa.")
             salvar = st.form_submit_button("💾 Salvar cadastro", type="primary", use_container_width=True)
         if salvar:
-            obrigatorios = [nome.strip(), cpf.strip(), nascimento, email.strip(), telefone.strip(), login.strip(), senha, confirma]
+            obrigatorios = [nome.strip(), cpf.strip(), nascimento, email.strip(), telefone.strip(), login.strip(), senha, confirma, cargo]
             if not all(obrigatorios):
                 st.error("Preencha todos os campos obrigatórios.")
             elif not re.fullmatch(r"\d{11}", re.sub(r"\D", "", cpf)):

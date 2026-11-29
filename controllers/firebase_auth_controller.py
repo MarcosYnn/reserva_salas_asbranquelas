@@ -145,6 +145,7 @@ def autenticar_usuario_firebase(usuario, senha):
         "usuario": usuario,
         "email": email,
         "nome": nome,
+        "cargo": perfil_usuario.get("cargo") or "",
         "tipo": tipo,
         "eh_admin": tipo == TIPO_ADMIN,
     }

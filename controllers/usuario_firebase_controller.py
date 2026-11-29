@@ -1,4 +1,5 @@
 import re
+from utils.vinculo import normalizar_cargo
 
 from controllers.auth_controller import (
     validar_email,
@@ -126,6 +127,10 @@ def criar_usuario_admin(
     if senha != confirmar_senha:
         raise ValueError("As senhas não coincidem.")
 
+    dados_adicionais = dict(dados_adicionais or {})
+    if "cargo" in dados_adicionais:
+        dados_adicionais["cargo"] = normalizar_cargo(dados_adicionais["cargo"])
+
     return model.criar_usuario(
         usuario,
         nome,
@@ -147,6 +152,7 @@ def atualizar_usuario_admin(
     nova_senha="",
     confirmar_nova_senha="",
     usuario=None,
+    cargo=None,
 ):
     _exigir_admin(usuario_atual)
 
@@ -181,6 +187,7 @@ def atualizar_usuario_admin(
         perfil_novo=perfil,
         status_novo=status,
     )
+    cargo = normalizar_cargo(usuario_alvo.get("cargo") if cargo is None else cargo)
     model.atualizar_usuario(
         uid,
         usuario,
@@ -189,6 +196,7 @@ def atualizar_usuario_admin(
         perfil,
         status,
         senha=nova_senha or None,
+        cargo=cargo,
     )
 
 

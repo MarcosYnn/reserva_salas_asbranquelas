@@ -1,4 +1,5 @@
 import streamlit as st
+from utils.vinculo import CARGOS
 
 from controllers.usuario_firebase_controller import (
     atualizar_usuario_admin,
@@ -85,12 +86,22 @@ def renderizar_admin_usuarios(usuario_atual):
                     key=f"status_{uid}",
                 )
 
+                cargos = [""] + list(CARGOS)
+                cargo_atual = dados.get("cargo") or ""
+                cargo = st.selectbox(
+                    "Função / Cargo", cargos,
+                    index=cargos.index(cargo_atual) if cargo_atual in cargos else 0,
+                    format_func=lambda valor: valor or "Vínculo não informado",
+                    key=f"cargo_{uid}",
+                    help="Identificação institucional; não altera as permissões de acesso.",
+                )
+
                 salvar = st.form_submit_button("Salvar alterações")
 
             if salvar:
                 try:
                     atualizar_usuario_admin(
-                        usuario_atual, uid, nome, email, perfil, status
+                        usuario_atual, uid, nome, email, perfil, status, cargo=cargo
                     )
                     st.success("Usuário atualizado.")
                     st.rerun()

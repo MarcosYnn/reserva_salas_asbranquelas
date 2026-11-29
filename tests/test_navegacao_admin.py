@@ -103,10 +103,11 @@ def test_edicao_de_conta_permanece_disponivel_na_lista(monkeypatch):
     app, atualizar = preparar(monkeypatch, pagina="Usuários cadastrados")
     next(campo for campo in app.text_input if campo.key == "nome_locatario-teste").set_value("Nome Atualizado")
     next(campo for campo in app.selectbox if campo.key == "status_locatario-teste").set_value("inativo")
+    next(campo for campo in app.selectbox if campo.key == "cargo_locatario-teste").set_value("Professor")
     next(botao for botao in app.button if botao.label == "Salvar alterações").click().run()
     assert not app.exception
     atualizar.assert_called_once_with(
         app.session_state["usuario"], "locatario-teste", "Nome Atualizado",
-        "teste@example.com", "Locatário", "inativo",
+        "teste@example.com", "Locatário", "inativo", cargo="Professor",
     )
     assert next(botao for botao in app.button if botao.label == "Excluir usuário").disabled

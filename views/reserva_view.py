@@ -31,7 +31,8 @@ def _formatar_data(data):
 
 def _mostrar_reserva(reserva, mostrar_revisao_admin=False):
     st.write(f"**Sala:** {reserva.get('sala_nome', 'Sala sem nome')}")
-    st.write(f"**Solicitante:** {reserva.get('solicitante_nome', '—')}")
+    cargo = reserva.get("solicitante_cargo") or "Vínculo não informado"
+    st.write(f"**Solicitante:** {reserva.get('solicitante_nome', '—')} — {cargo}")
     st.write(f"**Data:** {_formatar_data(reserva.get('data'))}")
     st.write(
         f"**Horário:** {reserva.get('hora_inicio', '—')} "
