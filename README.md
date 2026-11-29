@@ -524,7 +524,7 @@ Para perfis antigos sem `usuario`, o modelo usa temporariamente a parte do e-mai
 | Perfil | Páginas disponíveis |
 | --- | --- |
 | Locatário | Mapa do Campus, Dashboard, Buscar Salas, Minhas Reservas, Calendário, Favoritos e Perfil |
-| Proprietário | Mapa do Campus, Dashboard, Criar Sala, Minhas Salas, Pedidos de Reserva e Perfil |
+| Proprietário | Menu, nesta ordem: Início, Criar sala, Minhas salas, Mapa, Pedidos de reserva e Perfil. |
 | Administrador | Painel próprio com Início, Salas, Mapa, Reservas, Usuários cadastrados e Administração; cadastro completo separado da consulta de contas |
 
 O painel administrativo reutiliza a página de salas, mostrando todas as salas ao administrador. Proprietários continuam limitados às salas vinculadas ao seu login. O cadastro de nova sala fica na aba **Criar sala**, também acessível pelo atalho **Cadastrar sala** no início. O formulário vincula a sala à conta do proprietário e permite informar nome, capacidade, localização e recursos.

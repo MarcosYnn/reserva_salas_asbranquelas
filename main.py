@@ -846,6 +846,16 @@ PAGINAS_POR_TIPO = {
 
 
 def menu_para(tipo_usuario):
+    if tipo_usuario == TIPO_PROPRIETARIO:
+        return [
+            "Dashboard",
+            "Criar Sala",
+            "Minhas Salas",
+            "Mapa do Campus",
+            "Pedidos de Reserva",
+            "Perfil",
+        ]
+
     paginas = PAGINAS_POR_TIPO.get(
         tipo_usuario,
         PAGINAS_LOCATARIO,

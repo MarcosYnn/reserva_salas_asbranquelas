@@ -34,6 +34,26 @@ def clicar(app, chave):
     assert not app.exception
 
 
+def test_menu_proprietario_segue_ordem_solicitada(monkeypatch):
+    app, _ = preparar(monkeypatch, pagina="Dashboard")
+    assert [botao.key for botao in app.sidebar.button] == [
+        "nav_Dashboard", "nav_Criar Sala", "nav_Minhas Salas", "nav_Mapa do Campus",
+        "nav_Pedidos de Reserva", "nav_Perfil", "sair_app",
+    ]
+
+
+def test_gerenciar_salas_permanece_acessivel_pelo_inicio(monkeypatch):
+    app, _ = preparar(monkeypatch, pagina="Dashboard")
+    clicar(app, "acoes_proprietario_Gerenciar salas")
+    assert app.session_state["pagina_atual"] == "Minhas Salas"
+    assert any("Criar sala" in aviso.value for aviso in app.caption)
+
+
+def test_pagina_invalida_abre_inicio(monkeypatch):
+    app, _ = preparar(monkeypatch, pagina="pagina-antiga")
+    assert app.session_state["pagina_atual"] == "Dashboard"
+
+
 @pytest.mark.parametrize("atalho", ["nav_Criar Sala", "acoes_proprietario_Cadastrar sala"])
 def test_cadastro_abre_pelo_menu_e_pelo_inicio(monkeypatch, atalho):
     app, _ = preparar(monkeypatch, pagina="Dashboard")
