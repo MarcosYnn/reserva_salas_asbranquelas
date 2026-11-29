@@ -333,6 +333,7 @@ classDiagram
         id: string
         sala_id: string
         solicitante_uid: string
+        solicitante_cargo: string
         data: string
         hora_inicio: string
         hora_fim: string
@@ -497,9 +498,9 @@ O diagrama simplifica a arquitetura inspirada em MVC: existem acessos diretos a 
 | Informação | Onde fica | Campos e limites |
 | --- | --- | --- |
 | Credenciais | Firebase Authentication | UID, e-mail, senha e situação da conta; senha não é gravada no documento do Firestore |
-| Perfis | `usuarios/{uid}` no Firestore | `usuario`, `nome`, `email`, `perfil`, `status`; ID do documento deve corresponder ao UID Auth |
+| Perfis | `usuarios/{uid}` no Firestore | `usuario`, `nome`, `email`, `perfil`, `status`, `cargo` institucional; ID do documento deve corresponder ao UID Auth |
 | Salas | `salas/{id}` no Firestore | `id`, `nome`, `capacidade`, `localizacao`, `proprietario` e flags de recursos |
-| Reservas | `reservas/{id}` no Firestore | `sala_id`, `sala_nome`, `solicitante_uid`, `solicitante_nome`, `proprietario_login`, `data`, `hora_inicio`, `hora_fim`, `status`, `finalidade` opcional, prioridade, flags de conflito e timestamps |
+| Reservas | `reservas/{id}` no Firestore | `sala_id`, `sala_nome`, `solicitante_uid`, `solicitante_nome`, `solicitante_cargo`, `proprietario_login`, `data`, `hora_inicio`, `hora_fim`, `status`, `finalidade` opcional, prioridade, flags de conflito e timestamps |
 | Favoritos | `usuarios/{uid}/favoritos/{sala_id}` no Firestore | IDs de salas persistidos por conta; sessão mantém cópia para a interface |
 
 As salas permitem projetor, computador, internet, webcam, quadro e ar-condicionado. Novas salas recebem ID gerado por UUID; as demonstrativas usam IDs numéricos.
@@ -813,6 +814,12 @@ Rastreabilidade: [issue #14 — revisão final](https://github.com/MarcosYnn/res
 | Ambiente | Python 3.12, dependências diretas fixadas, fuso configurável e workflow de testes | 87 testes e seis subtestes passaram localmente |
 
 Consulte [docs/implementacao-revisao-final.md](docs/implementacao-revisao-final.md) para detalhes das transações, execução de testes e card de homologação.
+
+## Identificação do solicitante
+
+O solicitante aparece nos detalhes com nome e cargo institucional, por exemplo, **João Sousa — Professor**. O cadastro administrativo oferece **Aluno** e **Professor**, além dos cargos administrativos existentes; o vínculo também pode ser atualizado em **Usuários cadastrados**. Ambos usam o perfil **Locatário** para solicitar salas. O cargo não concede permissões.
+
+Cada nova reserva registra o cargo vigente no cadastro revalidado. Alterar o cargo de uma conta afeta os próximos pedidos, preservando o histórico dos anteriores. Reservas antigas sem o campo mostram **Vínculo não informado**. Consulte [o fluxo e a validação do vínculo](docs/vinculo-solicitante.md).
 
 ## Finalidade da reserva
 

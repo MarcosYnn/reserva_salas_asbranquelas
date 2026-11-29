@@ -206,6 +206,7 @@ def criar_pedido_reserva(
         proprietario_login=sala.get("proprietario", ""),
         solicitante_uid=_uid(usuario_atual),
         solicitante_nome=usuario_atual.get("nome", ""),
+        solicitante_cargo=usuario_atual.get("cargo", ""),
         data=data,
         hora_inicio=hora_inicio,
         hora_fim=hora_fim,

@@ -4,6 +4,7 @@ from google.cloud import firestore
 from google.cloud.firestore_v1.base_query import FieldFilter
 
 from utils.relogio import agora_local
+from utils.vinculo import normalizar_cargo
 
 from models.firebase_client import obter_firestore
 
@@ -94,9 +95,11 @@ def criar_reserva(
     precisa_revisao_admin=False,
     conflitos_reserva_ids=None,
     finalidade="",
+    solicitante_cargo="",
 ):
     _validar_data_horarios(data, hora_inicio, hora_fim)
     finalidade = normalizar_finalidade(finalidade)
+    solicitante_cargo = normalizar_cargo(solicitante_cargo)
 
     campos_obrigatorios = {
         "sala_id": sala_id,
@@ -127,6 +130,7 @@ def criar_reserva(
         ).strip().lower(),
         "solicitante_uid": str(solicitante_uid).strip(),
         "solicitante_nome": str(solicitante_nome).strip(),
+        "solicitante_cargo": solicitante_cargo,
         "data": data,
         "hora_inicio": hora_inicio,
         "hora_fim": hora_fim,

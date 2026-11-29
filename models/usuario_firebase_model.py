@@ -172,6 +172,7 @@ def atualizar_usuario(
     perfil,
     status,
     senha=None,
+    cargo=None,
 ):
     usuario, nome, email, perfil, status = _validar_campos(
         usuario,
@@ -199,12 +200,16 @@ def atualizar_usuario(
     email_alterado = email != conta_antiga.email
 
     dados_novos = {
+        **dados_antigos,
         "usuario": usuario,
         "nome": nome,
         "email": email,
         "perfil": perfil,
         "status": status,
     }
+    if cargo is not None:
+        from utils.vinculo import normalizar_cargo
+        dados_novos["cargo"] = normalizar_cargo(cargo)
 
     # A senha fica somente no Firebase Authentication.
     referencia.set(dados_novos)
