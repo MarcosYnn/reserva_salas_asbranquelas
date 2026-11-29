@@ -42,11 +42,36 @@ def test_menu_proprietario_segue_ordem_solicitada(monkeypatch):
     ]
 
 
-def test_gerenciar_salas_permanece_acessivel_pelo_inicio(monkeypatch):
+@pytest.mark.parametrize("atalho,destino", [
+    ("Gerenciar salas", "Minhas Salas"),
+    ("Consultar pedidos", "Pedidos de Reserva"),
+    ("Cadastrar sala", "Criar Sala"),
+    ("Meu perfil", "Perfil"),
+])
+def test_acoes_rapidas_abrem_e_destacam_aba_correspondente(monkeypatch, atalho, destino):
     app, _ = preparar(monkeypatch, pagina="Dashboard")
-    clicar(app, "acoes_proprietario_Gerenciar salas")
-    assert app.session_state["pagina_atual"] == "Minhas Salas"
-    assert any("Criar sala" in aviso.value for aviso in app.caption)
+    clicar(app, f"acoes_proprietario_{atalho}")
+    assert app.session_state["pagina_atual"] == destino
+    assert next(botao for botao in app.sidebar.button
+                if botao.key == f"nav_{destino}").proto.type == "primary"
+
+
+def test_inicio_mantem_resumo_sem_listagem_de_pedidos_ou_cadastro(monkeypatch):
+    import main
+
+    app, _ = preparar(monkeypatch, pagina="Dashboard")
+    listar_detalhes = Mock()
+    monkeypatch.setattr(main, "renderizar_reservas", listar_detalhes)
+    app.run()
+    assert not app.exception
+    listar_detalhes.assert_not_called()
+    conteudo = " ".join(elemento.value for elemento in app.markdown)
+    assert "Ações rápidas" in conteudo
+    assert "Salas mais usadas" in conteudo
+    assert "Pedidos pendentes" in conteudo
+    assert "Pedidos para minhas salas" not in conteudo
+    assert not app.text_input
+    assert not any(item.label == "Cadastrar nova sala" for item in app.expander)
 
 
 def test_pagina_invalida_abre_inicio(monkeypatch):

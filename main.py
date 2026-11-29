@@ -502,15 +502,6 @@ def pagina_dashboard_proprietario(usuario):
         ),
     )
 
-    st.markdown(
-        '<div class="dashboard-section-title">'
-        "Pedidos para minhas salas</div>"
-        '<div class="dashboard-section-caption">'
-        "Consulte a situação das reservas das suas salas.</div>",
-        unsafe_allow_html=True,
-    )
-    renderizar_reservas(usuario, mostrar_titulo=False)
-
 
 def pagina_criar_sala(usuario):
     exigir_tipo(usuario, [TIPO_PROPRIETARIO])
