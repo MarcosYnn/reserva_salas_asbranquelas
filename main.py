@@ -805,8 +805,8 @@ def pagina_admin(usuario):
 # ==========================================
 
 PAGINAS_LOCATARIO = {
-    "Mapa do Campus": pagina_mapa_campus,
     "Dashboard": pagina_dashboard_locatario,
+    "Mapa do Campus": pagina_mapa_campus,
     "Buscar Salas": pagina_buscar_salas,
     "Minhas Reservas": pagina_minhas_reservas,
     "Calendário": renderizar_calendario_locatario,

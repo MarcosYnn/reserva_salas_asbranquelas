@@ -523,7 +523,7 @@ Para perfis antigos sem `usuario`, o modelo usa temporariamente a parte do e-mai
 
 | Perfil | Páginas disponíveis |
 | --- | --- |
-| Locatário | Mapa do Campus, Dashboard, Buscar Salas, Minhas Reservas, Calendário, Favoritos e Perfil |
+| Locatário | Menu, nesta ordem: Início, Mapa, Buscar salas, Minhas reservas, Calendário de reservas, Favoritos e Perfil. |
 | Proprietário | Menu, nesta ordem: Início, Criar sala, Minhas salas, Mapa, Pedidos de reserva e Perfil. |
 | Administrador | Painel próprio com Início, Salas, Mapa, Reservas, Usuários cadastrados e Administração; cadastro completo separado da consulta de contas |
 
