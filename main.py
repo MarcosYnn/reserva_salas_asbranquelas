@@ -245,7 +245,7 @@ def pagina_buscar_salas(usuario):
         st.success(aviso)
     col1, col2, col3, col4 = st.columns(4)
     with col1:
-        data = st.date_input("Data", value=hoje_local(), min_value=hoje_local())
+        data = st.date_input("Data", value=hoje_local(), min_value=hoje_local(), format="DD/MM/YYYY")
     with col2:
         inicio = st.time_input("Horário inicial", value=time(9))
     with col3:
@@ -255,7 +255,8 @@ def pagina_buscar_salas(usuario):
     localizacao = st.text_input("Localização", placeholder="Ex.: 2º andar")
     rotulos = dict(MAPA_RECURSOS)
     recursos = st.multiselect("Recursos necessários", options=list(rotulos),
-                              format_func=lambda chave: rotulos[chave])
+                              format_func=lambda chave: rotulos[chave],
+                              placeholder="Selecione os recursos")
     equipamentos = st.checkbox("Precisa de equipamentos especiais")
     evento = st.checkbox("É um evento institucional")
     finalidade = st.text_area(
@@ -530,7 +531,7 @@ def pagina_criar_sala(usuario):
 
         with col2:
             localizacao = st.text_input(
-                "Localização (ex: 2º andar)"
+                "Localização (ex.: 2º andar)"
             )
 
         st.caption("Recursos disponíveis")

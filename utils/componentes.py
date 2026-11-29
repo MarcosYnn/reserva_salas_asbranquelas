@@ -513,7 +513,7 @@ def render_sala_card(sala, coluna, contexto, usuario_atual, finalidade=""):
             if contexto == "favoritos":
                 with st.popover("Reservar", use_container_width=True):
                     with st.form(f"periodo_favorito_{chave}"):
-                        data = st.date_input("Data", value=hoje_local(), min_value=hoje_local(), key=f"data_{chave}")
+                        data = st.date_input("Data", value=hoje_local(), min_value=hoje_local(), format="DD/MM/YYYY", key=f"data_{chave}")
                         inicio = st.time_input("Horário inicial", value=time(9), key=f"inicio_{chave}")
                         fim = st.time_input("Horário final", value=time(10), key=f"fim_{chave}")
                         equipamentos = st.checkbox("Precisa de equipamentos especiais", key=f"equip_{chave}")
