@@ -2,7 +2,22 @@
 
 Projeto acadêmico da equipe **As Branquelas**, desenvolvido na disciplina de **Engenharia de Software**, para consultar espaços, acompanhar reservas e gerenciar salas e contas.
 
-> **Validação em 20/11/2026:** os PRs #15 e #16 estão integrados à `main` `4899dd9`. A suíte passou com **87 testes e seis subtestes**, usando armazenamento simulado e AppTest. Na aplicação publicada, foram confirmados pedidos com e sem finalidade, duplicidade, cancelamento, isolamento das consultas entre dois locatários, formulário próprio dos Favoritos, aprovação sequencial de conflitos e atualização do calendário. **Concorrência simultânea no Firebase, perfil Proprietário e celular continuam pendentes.** Consulte [o registro da validação integrada](docs/validacao-integrada-2026-11-20.md), [a finalidade](docs/finalidade-reserva.md) e [a implementação da revisão](docs/implementacao-revisao-final.md).
+> **Atualização em 28/11/2026:** documentação conferida na `main` `9c54591`, com os PRs #18 a #30 integrados. O [GitHub Actions dessa versão](https://github.com/MarcosYnn/reserva_salas_asbranquelas/actions/runs/46212166000) concluiu com **135 testes e 6 subtestes aprovados**, usando serviços simulados e AppTest. A validação manual do Firebase continua documentada separadamente no [registro de 20/11/2026](docs/validacao-integrada-2026-11-20.md); ela não comprova homologação completa das alterações posteriores.
+
+## Atualizações integradas
+
+| Entrega | Comportamento atual | PRs |
+| --- | --- | --- |
+| Contas administrativas | Cadastro completo em Administração; consulta e edição em Usuários cadastrados, sem formulário simplificado duplicado | [#18](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/18) |
+| Área do proprietário | Aba Criar sala; início com indicadores e ações rápidas que abrem as abas correspondentes; formulário e lista detalhada de pedidos retirados do início | [#19](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/19) |
+| Identificação do solicitante | Cadastro e edição do cargo Aluno/Professor; reservas antigas e novas exibem nome e cargo atuais do cadastro ao consultar pelo UID | [#20](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/20), [#22](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/22) |
+| Textos e entrada | Correções de português, seletores traduzidos, datas em dia/mês/ano e botão Entrar azul | [#21](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/21) |
+| Mapa | Imagem e frase inferior centralizadas; o ajuste final usa o alinhamento nativo do Streamlit, compartilhado pelos três perfis | [#23](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/23), [#24](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/24) |
+| Menus laterais | Ícones separados dos textos; coluna de nomes alinhada; menu administrativo ampliado para não quebrar Administração | [#25](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/25), [#26](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/26) |
+| Marca e cabeçalhos | Reserva de Salas com tamanho uniforme e sem ícone ao lado; títulos de página padronizados e afastados da barra superior | [#27](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/27), [#28](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/28) |
+| Boas-vindas administrativas | Mesmo banner dos outros perfis, com a frase Bem-vindo ao Sistema de Reservas e descrição administrativa | [#29](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/29), [#30](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/30) |
+
+Essas entregas estão integradas ao código. Os testes automatizados não substituem a conferência visual no navegador, a validação de trajetos no campus ou a homologação completa em celular.
 
 ## Problema
 
@@ -26,7 +41,7 @@ Desenvolver uma aplicação web que reúna consulta de salas, filtros, reservas,
 
 Demonstrar o fluxo de acesso, consulta e reserva de salas em uma interface navegável. Na versão atual, as contas são cadastradas por um administrador; não há cadastro público na tela de login.
 
-Fluxo do locatário: **login → Mapa do Campus → Dashboard ou Buscar Salas → solicitar reserva → Minhas Reservas → Calendário após aprovação**. O administrador acessa um painel próprio e decide os pedidos na opção Reservas.
+Fluxo do locatário: **Entrar → Início → Buscar salas ou Favoritos → solicitar reserva → Minhas reservas → Calendário de reservas após aprovação**. O Mapa é uma aba independente de consulta de trajetos. O administrador acessa um painel próprio e decide os pedidos na opção Reservas.
 
 O fluxo grava pedidos pendentes no Firestore, sujeitos à decisão administrativa. A aprovação revalida período, existência da sala e sobreposição com reservas aprovadas. As transações de criação, alteração de status e exclusão de sala coordenam o documento da sala; a concorrência foi testada com armazenamento simulado.
 
@@ -37,20 +52,20 @@ O fluxo grava pedidos pendentes no Firestore, sujeitos à decisão administrativ
 | Área | Situação | O que existe e quais são os limites |
 | --- | --- | --- |
 | Login e logout | Implementado no código | UID autenticado comparado ao UID do perfil; logout limpa navegação, filtros, favoritos e dados da conta |
-| Cadastro de contas | Implementado | Administrador cadastra usuário, nome, e-mail, senha inicial, perfil e status |
-| Administração de contas | Implementado | Cadastro completo em Administração; listagem, edição, alteração de perfil/status e exclusão com confirmação em Usuários cadastrados; controles contra alteração da própria conta e remoção do último administrador ativo |
+| Cadastro de contas | Implementado | Formulário completo em Administração; informações pessoais e institucionais, incluindo cargo Aluno/Professor, nome de usuário, senha inicial e perfil de acesso |
+| Administração de contas | Implementado | Listagem e edição de nome, e-mail, perfil, status e cargo em Usuários cadastrados; exclusão com confirmação; preservação dos demais campos do cadastro e controles contra alteração da própria conta e remoção do último administrador ativo |
 | Perfis e navegação | Implementado no código | Reconsulta status/perfil no Firestore e conta no Auth antes das ações protegidas; mudanças afetam a próxima interação |
 | Salas | Parcial | Cadastro, edição e exclusão autorizada no Firestore; exclusão bloqueada quando há pedidos pendentes ou aprovados; manutenção ainda pendente |
 | Busca | Implementado no código | Período válido, capacidade, localização e recursos; filtros alterados invalidam resultados anteriores; sobreposições sinalizadas para análise |
-| Reservas | Implementado no código | Pedidos no Firestore por UID; duplicação ativa impedida; aprovação coordenada por sala e sem sobreposição; bloqueio sequencial e persistência validados no Firebase; concorrência simultânea pendente |
+| Reservas | Implementado no código | Pedidos por UID; nome e cargo atuais do solicitante consultados no cadastro; duplicação ativa impedida; aprovação coordenada por sala e sem sobreposição; bloqueio sequencial e persistência validados no Firebase em 20/11; concorrência simultânea pendente |
 | Cancelamento | Implementado no código | Locatário cancela pedidos próprios com titularidade conferida na transação; administrador cancela; período volta a permitir aprovação |
 | Favoritos | Implementado no código | Persistência em usuarios/{uid}/favoritos/{sala_id}; reserva exige data/início/fim no próprio formulário |
-| Dashboard | Implementado no código | Próxima reserva considera apenas aprovada com início futuro; erros de carga interrompem indicadores; relógio institucional explícito |
+| Início | Implementado no código | Locatário consulta indicadores e próxima reserva aprovada futura; proprietário consulta indicadores, salas mais usadas e ações rápidas; administrador usa o painel próprio; erros de carga são apresentados ao usuário |
 | Perfil | Parcial | Consulta de dados; não há formulário para o usuário editar seu próprio perfil |
 | Cadastro público, confirmação e recuperação de senha | Pendente no fluxo atual | Não estão expostos na tela de login; funções antigas de SMTP/hash continuam no código, mas não representam integração desses fluxos |
 | Manutenção, avisos de indisponibilidade e acessibilidade das salas | Pendente | Requisitos previstos, sem fluxo completo |
 | Calendário visual | Implementado no código | Locatário consulta suas reservas aprovadas por mês e abre detalhes; execução integrada e responsividade a validar |
-| Mapa do Campus | Implementado no código | Disponível aos três perfis com verificação de acesso; modo desenvolvedor apenas para administrador; sem GPS real |
+| Mapa do Campus | Implementado no código | Disponível aos três perfis com verificação de acesso, seletores em português e imagem centralizada; modo de desenvolvimento apenas para administrador; sem GPS real |
 | Agenda, Suporte e Notificações do administrador | Fora do menu desta entrega | Atalhos provisórios removidos; não confundir com calendário do locatário |
 | Responsividade | A validar | Interface e CSS existentes; validação em celular e diferentes tamanhos de tela ainda deve ser evidenciada |
 
@@ -80,7 +95,7 @@ O PR #10 está integrado; seus arquivos também constam na base final do PR #13.
 
 Não utiliza GPS real nem certifica acessibilidade física das rotas. Validar os trajetos com os caminhos reais do campus. O mapa agora possui verificação explícita de autenticação/perfil e opção no menu do proprietário. Os três perfis ainda devem ser homologados no ambiente Firebase configurado.
 
-Há relato anterior de teste local do autor. Não há evidência de teste integrado do mapa nesta revisão.
+Os PRs #23 e #24 registram conferências de renderização com AppTest, usando sessão e imagem simuladas. Isso verifica a apresentação gerada, sem certificar o alinhamento em todos os navegadores, a animação completa ou os trajetos físicos do campus.
 
 ## Levantamento de requisitos
 
@@ -414,7 +429,7 @@ Após o login, o servidor reconsulta perfil/status e conta Auth nas próximas in
 
 | Tecnologia | Utilização |
 | --- | --- |
-| Python e Streamlit | Lógica da aplicação, interface, navegação e estado da sessão |
+| Python 3.12 e Streamlit 1.67.0 | Lógica da aplicação, interface, navegação e estado da sessão |
 | Firebase Authentication | Contas, autenticação e armazenamento das credenciais |
 | Cloud Firestore | Persistência de usuários, salas e pedidos de reserva |
 | Firebase Admin SDK | Operações de contas e acesso ao Firestore pelo servidor |
@@ -431,7 +446,7 @@ As dependências diretas estão fixadas em `requirements.txt`. Ambiente validado
 
 ## Arquitetura do projeto
 
-A organização é inspirada em MVC, com parte das páginas ainda concentrada em `main.py`.
+A organização é inspirada em MVC, com parte das páginas ainda concentrada em `main.py`. A separação completa entre apresentação, regras e persistência continua pendente; a existência das pastas não comprova adequação integral ao padrão.
 
 | Caminho | Responsabilidade atual |
 | --- | --- |
@@ -464,10 +479,16 @@ Módulos adicionados à main:
 
 | Caminho | Responsabilidade |
 | --- | --- |
-| `controllers/reserva_controller.py` | Prioridade, conflitos, pedidos e permissões |
+| `controllers/reserva_controller.py` | Prioridade, conflitos, pedidos, permissões e consulta do nome/cargo atuais do solicitante por UID |
 | `controllers/sala_controller.py` | Edição e exclusão autorizada de salas |
 | `models/reserva_firebase_model.py` | Persistência, validação e transições de status |
-| `views/reserva_view.py` | Listagem e ações por perfil |
+| `views/reserva_view.py` | Listagem, identificação do solicitante e ações por perfil |
+| `utils/vinculo.py` | Cargos institucionais aceitos e sua validação, sem alterar o perfil de acesso |
+| `tests/test_navegacao_admin.py` | Navegação, separação entre cadastro e listagem e edição administrativa |
+| `tests/test_cadastro_sala_proprietario.py` | Menu do proprietário, ações rápidas, formulário de sala e restrição de perfil |
+| `tests/test_vinculo_solicitante.py` | Persistência do cargo, atualização da consulta, compatibilidade com pedidos antigos e limites de acesso |
+| `docs/navegacao-administrativa.md` | Separação do cadastro completo e da consulta de contas |
+| `docs/vinculo-solicitante.md` | Fluxo de identificação institucional e roteiro de validação |
 | `tests/test_validacao_datas_reservas.py` | Testes unitários de datas e horários |
 | `docs/validacao-datas-reservas.md` | Roteiro e critérios de regressão |
 | `views/calendario_locatario_view.py` | Calendário mensal das reservas aprovadas do locatário |
@@ -530,11 +551,18 @@ Para perfis antigos sem `usuario`, o modelo usa temporariamente a parte do e-mai
 
 O painel administrativo reutiliza a página de salas, mostrando todas as salas ao administrador. Proprietários continuam limitados às salas vinculadas ao seu login. O cadastro de nova sala fica na aba **Criar sala**, também acessível pelo atalho **Cadastrar sala** no início. O formulário vincula a sala à conta do proprietário e permite informar nome, capacidade, localização e recursos. O início reúne os indicadores, as salas mais usadas e as ações rápidas. Cada ação abre sua aba correspondente; a lista detalhada de pedidos fica em **Pedidos de reserva**, e o formulário de cadastro fica em **Criar sala**.
 
-A interface usa mensagens em português nos campos de origem, destino e recursos, além de datas no formato dia/mês/ano. Os textos do mapa têm acentuação revisada. O botão Entrar usa azul (`#2563EB`), com estados de foco e passagem do ponteiro.
+### Padrão da interface
+
+- A marca **Reserva de Salas** usa 16 px e peso 700 nos três perfis e na tela de entrada, sem o ícone ao lado do nome.
+- Os menus usam ícones nativos separados dos rótulos, com espaço uniforme até o texto. A barra administrativa tem 256 px para acomodar Administração.
+- Os cabeçalhos usam o mesmo componente: título de 20 px e subtítulo de 14 px. O conteúdo tem espaço superior de 4,5 rem para ficar abaixo da barra Fork/GitHub, que permanece preservada.
+- Os banners de início compartilham cor, tipografia e altura mínima de 215 px. Proprietário e locatário recebem **Olá, [primeiro nome]!**. O administrador vê **Bem-vindo ao Sistema de Reservas**, seguido de **Gerencie as salas, as reservas e os usuários do sistema**; o atalho Vamos começar continua disponível.
+- Origem, destino e recursos têm orientações em português. As datas usam dia/mês/ano, e os textos do mapa têm acentuação revisada.
+- O botão Entrar usa azul (`#2563EB`), com estados de foco e passagem do ponteiro. O mapa e a frase inferior usam alinhamento central; a renderização visual ainda deve ser conferida em diferentes telas.
 
 As operações administrativas verificam o perfil recebido, bloqueiam alteração/exclusão da própria conta e buscam preservar o último administrador ativo. UID do perfil e UID autenticado são comparados no login e na revalidação. Perfil/status e conta Auth são reconsultados nas ações protegidas. A proteção do último administrador ativo ainda requer revisão de concorrência. O uso do Admin SDK exige que as verificações de autorização sejam mantidas no servidor.
 
-A tela atual não oferece cadastro público, confirmação de e-mail nem recuperação de senha pelo usuário. O administrador pode definir uma nova senha pelo painel; isso não é um fluxo de recuperação por e-mail.
+A tela atual não oferece cadastro público, confirmação de e-mail nem recuperação de senha pelo usuário. O administrador define a senha inicial no cadastro. Os controllers possuem suporte a alteração de senha, mas a listagem atual de Usuários cadastrados não expõe esse campo; isso não constitui recuperação por e-mail.
 
 ## Segurança do sistema
 
@@ -654,7 +682,7 @@ Acesse o endereço exibido no terminal, normalmente `http://localhost:8501`.
 | Erro de acesso ao Firestore | Conferir credenciais e permissões do projeto de teste |
 | Salas de exemplo inesperadas | A inicialização preenche a coleção quando ela está vazia |
 
-## Revisão do código — 20/11/2026
+## Revisão do código — base de 20/11, atualizada em 28/11/2026
 
 Os identificadores originais foram preservados para rastreabilidade. A tabela resume a implementação e os testes locais; resultados do serviço real e limites estão no [registro integrado](docs/validacao-integrada-2026-11-20.md).
 
@@ -670,14 +698,16 @@ Os identificadores originais foram preservados para rastreabilidade. A tabela re
 | REV08 | Média | Cancelamento com titularidade na transação; cancelamento pelo titular e liberação para aprovação sobreposta confirmados no Firebase |
 | REV09 | Média | Próxima reserva apenas aprovada e futura; falha de carga não simula disponibilidade; fuso explícito |
 | REV10 | Média | Edição global pelo admin, calendário e filtros implementados; manutenção e edição de perfil pendentes |
-| REV11 | Média | 87 testes e seis subtestes locais passaram; dependências diretas fixadas, Python 3.12 e CI configurados; celular pendente |
+| REV11 | Média | A suíte atual passou no GitHub Actions com 135 testes e 6 subtestes; dependências diretas fixadas e Python 3.12; homologação em celular continua pendente |
 | REV12 | Média | Mapa com controle de acesso e menu para três perfis; validar desenho das rotas e uso real no campus |
 
 A revisão do card **“Revisão do código”** deve vincular cada correção ao card correspondente do PraxiLab e ao PR que a implementar. O calendário já está integrado; testar a atualização após aprovação e cancelamento. Agenda do administrador é uma opção distinta, ainda sem fluxo implementado.
 
 ## Testes e validação
 
-A validação combina a suíte automatizada da main `4899dd9` e testes manuais na aplicação publicada conectada ao projeto Firebase da equipe, em 20/11/2026. O [registro integrado](docs/validacao-integrada-2026-11-20.md) documenta passos, resultados observados, identificadores dos pedidos e limitações. A suíte simulada não certifica o serviço remoto. Não foi executada homologação completa dos 18 roteiros; **Parcial** indica que somente parte do cenário foi verificada.
+A suíte automatizada da `main` `9c54591` passou no [GitHub Actions](https://github.com/MarcosYnn/reserva_salas_asbranquelas/actions/runs/46212166000) com **135 testes e 6 subtestes**, usando Python 3.12, serviços simulados e AppTest. O resultado foi conferido nos logs da execução. A referência anterior de 87 testes correspondia à base `4899dd9`.
+
+A tabela T01–T18 abaixo preserva os testes manuais registrados em **20/11/2026**, na aplicação conectada ao projeto Firebase da equipe. Ela não foi convertida em uma declaração de homologação de todos os ajustes posteriores. O [registro integrado](docs/validacao-integrada-2026-11-20.md) documenta passos, resultados observados, identificadores dos pedidos e limitações. A suíte simulada não certifica o serviço remoto. Não foi executada homologação completa dos 18 roteiros; **Parcial** indica que somente parte do cenário foi verificada.
 
 Utilizar contas e projeto Firebase de teste. Os casos de regressão associados às pendências devem ser repetidos após as correções.
 
@@ -710,7 +740,7 @@ Para executar os testes de datas (sem operações Firestore):
 python -m unittest discover -s tests -p "test_validacao_datas_reservas.py" -v
 ~~~
 
-A regra utiliza o fuso institucional definido por `APP_TIMEZONE`, com padrão `America/Porto_Velho`. Consulte [o roteiro de validação](docs/validacao-datas-reservas.md). A suíte desta branch passou com 87 testes e seis subtestes, importando o SDK real e usando seu decorator transacional real sobre armazenamento MVCC simulado; os testes de interface usam AppTest do Streamlit. O armazenamento simulado exercita conflito de versões, repetição de transações e rollback; não certifica comportamento do serviço remoto. A cobertura parcial dos roteiros T01–T18 no Firebase está registrada na tabela acima.
+A regra utiliza o fuso institucional definido por `APP_TIMEZONE`, com padrão `America/Porto_Velho`. Consulte [o roteiro de validação](docs/validacao-datas-reservas.md). A suíte atual possui 135 testes e 6 subtestes aprovados na execução remota citada acima. Ela importa o SDK real e usa seu decorator transacional sobre armazenamento MVCC simulado; os testes de interface usam AppTest do Streamlit. O armazenamento simulado exercita conflito de versões, repetição de transações e rollback; não certifica comportamento do serviço remoto. A cobertura parcial dos roteiros T01–T18 no Firebase está registrada na tabela acima.
 
 Para executar toda a suíte, sem secrets:
 
@@ -769,7 +799,7 @@ As responsabilidades abaixo preservam o registro anterior da equipe. As evidênc
 | Integrante | Papel | Participação registrada |
 | --- | --- | --- |
 | Alexandre Amorim | Scrum Master | Organização e acompanhamento da equipe; participação registrada em autenticação, revisão, ajustes de banco e login; histórico também contém correções de caracteres, painel e usabilidade |
-| Arthur Coelho | Documentação e requisitos | Organização do README, requisitos, regras e critérios; histórico de atualizações documentais; revisão das pendências e preparação desta atualização, sujeita a revisão e integração |
+| Arthur Coelho (`Art455hur`) | Documentação, requisitos e desenvolvimento | README e revisão técnica; contribuições de código em reservas, favoritos e acesso nos PRs #15–#16; navegação e cadastro do proprietário, cargo do solicitante, atualização dos dados nas reservas e padronização visual nos PRs #18–#30. Os PRs listados estão integrados; relacionar as entregas aos cards e às evidências no relatório final |
 | Emerson Castro | Back-end | Participação registrada na estrutura MVC, dashboard, autenticação e ajustes técnicos; histórico contém alterações em `app.py`, `main.py`, estado e login |
 | Giullia Di Fátima | Front-end e Design | Design e organização da interface; histórico contém ajustes de layout, textos, imagens e tela de login |
 | João Carlos Neres | Levantamento de requisitos e integração Firebase | Necessidades dos usuários; histórico e PRs #6 e #7 registram CRUD de contas, integração Firebase e migração de login e salas |
@@ -785,14 +815,16 @@ As responsabilidades abaixo preservam o registro anterior da equipe. As evidênc
 - [PR #7 — Migração de autenticação e correções](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/7): integrado em 13/11/2026; login, perfis e salas com Firebase.
 - [Histórico geral](https://github.com/MarcosYnn/reserva_salas_asbranquelas/commits/main/): consultar autoria e alterações antes de preencher o relatório.
 
-Na revisão anterior, os PRs #3 e #5 estavam abertos; seus estados atuais não foram conferidos nesta atualização.
+Na consulta desta atualização, os PRs #3 e #5 continuam abertos. Eles não foram tratados como funcionalidades integradas à versão descrita.
 
 - [PR #10 — Mapa do Campus](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/10): integrado; código presente na base final do PR #13.
 - [PR #11 — Bloqueio de reservas passadas](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/11): integrado conforme histórico da main.
 - [PR #12 — Ambiente e login](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/12): integrado.
-- [PR #13 — Integração final](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/13): integrado; base desta revisão.
+- [PR #13 — Integração final](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/13): integrado; referência histórica da revisão inicial.
 - [Comparação da base anterior com a versão revisada](https://github.com/MarcosYnn/reserva_salas_asbranquelas/compare/bdab79c...919feca).
-- [Código integrado do mapa](https://github.com/MarcosYnn/reserva_salas_asbranquelas/blob/919fecac68e74ecb7c7311a23cd524811c8987be/views/mapa_campus_view.py).
+- [Código atual do mapa](views/mapa_campus_view.py).
+- [PR #15 — Revisão das reservas, favoritos e acesso](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/15), [PR #16 — Finalidade da reserva](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/16) e [PR #17 — Validação integrada](https://github.com/MarcosYnn/reserva_salas_asbranquelas/pull/17): integrados.
+- Os PRs #18 a #30, todos de `Art455hur`, estão relacionados na tabela de atualizações integradas no início deste documento.
 
 ## Links do projeto
 
@@ -807,13 +839,13 @@ A aplicação foi acessada e sua integração com Firestore foi verificada nos c
 
 Rastreabilidade: [issue #14 — revisão final](https://github.com/MarcosYnn/reserva_salas_asbranquelas/issues/14). Vincular também aos IDs reais do PraxiLab.
 
-| Grupo | Entrega nesta branch | Validação local |
+| Grupo | Entrega integrada | Validação registrada |
 | --- | --- | --- |
 | Reservas | Coordenação transacional por sala; aprovação revalida conflitos/período; duplo clique não duplica pedido ativo; exclusão concorrente não deixa pedido órfão | Datas e testes de transações passaram |
 | Acesso | UID de perfil conferido; status, perfil e conta Auth reconsultados; dados da conta limpos no logout | Bloqueio, exclusão, rebaixamento e falha de consulta testados |
 | Favoritos e busca | Favoritos persistidos por UID; formulário de período próprio; busca invalidada quando filtros mudam | Isolamento e interface testados |
 | Interface | Filtros de localização/recursos; mapa nos três perfis; gestão global de salas pelo administrador; atalhos provisórios retirados | Testes automatizados parciais; homologação visual pendente |
-| Ambiente | Python 3.12, dependências diretas fixadas, fuso configurável e workflow de testes | 87 testes e seis subtestes passaram localmente |
+| Ambiente | Python 3.12, dependências diretas fixadas, fuso configurável e workflow de testes | 135 testes e 6 subtestes aprovados no GitHub Actions da base `9c54591` |
 
 Consulte [docs/implementacao-revisao-final.md](docs/implementacao-revisao-final.md) para detalhes das transações, execução de testes e card de homologação.
 
@@ -829,11 +861,11 @@ O campo opcional está disponível na busca e nos Favoritos, com validação no 
 
 ## Próximos passos
 
-1. Revisar a atualização documental e relacionar PR e commits ao card Nova documentação.
+1. Relacionar esta atualização e os PRs integrados aos cards reais do PraxiLab e ao relatório individual.
 2. Concluir os cenários pendentes de T01–T18, incluindo Proprietário, nova autenticação e disputa realmente simultânea em sessões independentes.
 3. Homologar computador/celular e conferir mapa e calendário nos perfis correspondentes.
 4. Concluir os requisitos que permanecerem no escopo: manutenção, acessibilidade, edição de perfil e recuperação de senha.
-5. Migrar o vínculo de propriedade das salas do login para UID com planejamento para dados existentes.
+5. Concluir a separação MVC e migrar o vínculo de propriedade das salas do login para UID, com planejamento para os dados existentes.
 6. Revisar concorrência da proteção do último administrador ativo e permissões da conta de serviço.
 7. Consolidar evidências individuais e relatório final; não marcar testes de serviço remoto como aprovados com base somente na suíte local.
 
