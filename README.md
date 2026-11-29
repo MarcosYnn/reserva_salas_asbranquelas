@@ -307,7 +307,7 @@ flowchart TD
     A --- U & D & C & G & MAP
 ```
 
-O administrador acessa um painel próprio e gerencia todas as salas, enquanto o proprietário continua limitado às suas. O painel não expõe o formulário de nova sala existente no dashboard do proprietário. O mapa está exposto aos três perfis.
+O administrador acessa um painel próprio e gerencia todas as salas, enquanto o proprietário continua limitado às suas. O proprietário acessa o formulário de nova sala pela aba **Criar sala**. O mapa está exposto aos três perfis.
 
 ### Diagrama de classes — modelo conceitual
 
@@ -523,11 +523,11 @@ Para perfis antigos sem `usuario`, o modelo usa temporariamente a parte do e-mai
 
 | Perfil | Páginas disponíveis |
 | --- | --- |
-| Locatário | Mapa do Campus, Dashboard, Buscar Salas, Minhas Reservas, Calendário, Favoritos e Perfil |
-| Proprietário | Mapa do Campus, Dashboard, Minhas Salas, Pedidos de Reserva e Perfil |
+| Locatário | Menu, nesta ordem: Início, Mapa, Buscar salas, Minhas reservas, Calendário de reservas, Favoritos e Perfil. |
+| Proprietário | Menu, nesta ordem: Início, Criar sala, Minhas salas, Mapa, Pedidos de reserva e Perfil. |
 | Administrador | Painel próprio com Início, Salas, Mapa, Reservas, Usuários cadastrados e Administração; cadastro completo separado da consulta de contas |
 
-O painel administrativo reutiliza a página de salas, mostrando todas as salas ao administrador. Proprietários continuam limitados às salas vinculadas ao seu login. O cadastro de nova sala continua no dashboard do proprietário.
+O painel administrativo reutiliza a página de salas, mostrando todas as salas ao administrador. Proprietários continuam limitados às salas vinculadas ao seu login. O cadastro de nova sala fica na aba **Criar sala**, também acessível pelo atalho **Cadastrar sala** no início. O formulário vincula a sala à conta do proprietário e permite informar nome, capacidade, localização e recursos. O início reúne os indicadores, as salas mais usadas e as ações rápidas. Cada ação abre sua aba correspondente; a lista detalhada de pedidos fica em **Pedidos de reserva**, e o formulário de cadastro fica em **Criar sala**.
 
 As operações administrativas verificam o perfil recebido, bloqueiam alteração/exclusão da própria conta e buscam preservar o último administrador ativo. UID do perfil e UID autenticado são comparados no login e na revalidação. Perfil/status e conta Auth são reconsultados nas ações protegidas. A proteção do último administrador ativo ainda requer revisão de concorrência. O uso do Admin SDK exige que as verificações de autorização sejam mantidas no servidor.
 
