@@ -34,7 +34,7 @@ section[data-testid="stSidebar"] button[kind="secondary"] {background:transparen
 section[data-testid="stSidebar"] button[kind="primary"] {background:#2563eb !important;color:white !important;border:0 !important;justify-content:flex-start !important;font-size:12px !important;min-height:35px !important;}
 section[data-testid="stSidebar"] [data-testid="stButton"] button p {white-space:nowrap !important;word-break:normal !important;overflow-wrap:normal !important;}
 section[data-testid="stSidebar"] button:hover {background:#1e3355 !important;color:white !important;}
-.sidebar-brand {color:#fff;font-size:13px;font-weight:750;padding:8px 4px 15px;border-bottom:1px solid #263146;margin-bottom:12px;}
+.sidebar-brand {color:#fff;padding:8px 4px 15px;border-bottom:1px solid #263146;margin-bottom:12px;}
 .sidebar-brand small {display:block;font-size:9px;font-weight:400;letter-spacing:.5px;color:#7893bb;margin-top:4px;}
 .sidebar-label {font-size:10px;color:#a5b8d6;letter-spacing:1px;margin:17px 4px 5px;}
 .page-header {background:#fff;border-bottom:1px solid #e1e8f3;padding:15px 24px;margin:0 -1.5rem 0;color:#101c36;font-size:15px;font-weight:750;}
@@ -90,7 +90,7 @@ div.admin-hero h2, div.admin-hero h2 *, div.admin-hero h2 span {color:#ffffff !i
 """, unsafe_allow_html=True)
 
     with st.sidebar:
-        st.markdown('<div class="sidebar-brand">▦ &nbsp; Reserva de Salas<small>SISTEMA ACADÊMICO</small></div>', unsafe_allow_html=True)
+        st.markdown('<div class="sidebar-brand">Reserva de Salas<small>SISTEMA ACADÊMICO</small></div>', unsafe_allow_html=True)
         itens = [
             (":material/home:", "Início"),
             (":material/meeting_room:", "Salas"),
